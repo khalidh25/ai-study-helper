@@ -1,325 +1,995 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Study Helper — Books | Khalid Hussain</title><style>
-*{margin:0;box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:#f6f8fc;color:#16233a;line-height:1.65}
-header{background:linear-gradient(135deg,#0b1f3a,#0f6fb5 55%,#14b8a6);color:#fff;padding:28px 5vw 70px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px} .top a{color:#fff;text-decoration:none;font-weight:700;margin-left:16px}
-.hero{text-align:center;padding:55px 0 10px} .hero h1{font-size:clamp(38px,7vw,68px)} .hero p{max-width:760px;margin:12px auto;color:#dbeafe}
-nav.books{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 4px 20px #0001;padding:12px 4vw;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-nav button,button{background:#0f6fb5;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer} nav button{background:#eef4fb;color:#0f4c81} nav button:hover{background:#0f6fb5;color:#fff}
-main{max-width:1200px;margin:auto;padding:45px 5vw} h2{font-size:36px;margin-bottom:10px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin:25px 0}
-.bookcard{background:#fff;border-radius:22px;padding:26px;border-top:8px solid var(--c);box-shadow:0 10px 30px #0f172a12} .icon{font-size:44px} .big{font-size:76px}
-.bookcard h3{font-size:24px;margin:8px 0} .bookcard button{background:var(--c);margin-top:14px} .muted{color:#64748b;font-size:14px}
-.book{display:none} .back{background:#e2e8f0;color:#16233a;margin-bottom:20px} .bookhero{display:flex;gap:25px;flex-wrap:wrap;background:#fff;border-radius:24px;padding:30px;border-left:10px solid var(--c);box-shadow:0 10px 30px #0f172a12}
-.tag{color:var(--c);font-weight:800;letter-spacing:2px;font-size:12px} pre{background:#0f172a;color:#a5f3fc;padding:16px;border-radius:14px;overflow:auto;margin:12px 0;font-size:13.5px;white-space:pre-wrap}
-.chapter{background:#fff;border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 8px 25px #0f172a0d} .chhead span{background:var(--c);color:#fff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800} .chhead h4{font-size:24px;margin:8px 0}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px} h5{margin:14px 0 6px;color:#0f4c81} textarea{width:100%;min-height:120px;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:monospace;margin:10px 0}
-.check{display:block;margin:7px 0} .ans{display:none;background:#ecfdf5;border:1px solid #6ee7b7;padding:12px;border-radius:12px;margin-top:10px} .small{padding:8px 14px;font-size:13px}
-.panel{background:#fff;border-radius:22px;padding:28px;margin:30px 0;box-shadow:0 10px 30px #0f172a10} select,input{padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:6px}
-.flash{min-height:170px;display:grid;place-items:center;text-align:center;font-size:22px;cursor:pointer;background:linear-gradient(135deg,#eff6ff,#ecfdf5);border-radius:18px;padding:25px}
-footer{text-align:center;padding:35px;color:#64748b} footer a{color:#0f6fb5;font-weight:700}
+<title>AI Study Helper — Study Library | Khalid Hussain</title><style>
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#eef2f7;color:#0f1d33;line-height:1.7}
+.sidebar{position:fixed;inset:0 auto 0 0;width:292px;background:linear-gradient(180deg,#071426,#0b2342 60%,#0a2e4f);color:#dbeafe;padding:28px 22px;overflow:auto;z-index:20}
+.logo{display:flex;gap:13px;align-items:center}.logoMark{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#14b8a6);display:grid;place-items:center;font-size:27px}
+.logo b{color:#fff;font-size:20px;display:block;line-height:1.15}.logo small{color:#93c5fd;letter-spacing:.14em;font-size:11px;font-weight:800}
+.sideNote{background:#ffffff12;border:1px solid #ffffff1f;border-radius:16px;padding:15px;margin:22px 0;font-size:14px}.sideLabel{font-size:11px;letter-spacing:.18em;color:#7dd3fc;font-weight:900;margin:22px 4px 9px}
+.sideNav{display:grid;gap:7px}.sideNav button{text-align:left;background:transparent;color:#dbeafe;border:1px solid transparent;padding:12px 14px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+.sideNav button:hover{background:#ffffff16;color:#fff}.sideNav span{color:#7dd3fc;font-size:12px}
+.progressBox{margin-top:26px;background:#fff;color:#0f1d33;border-radius:16px;padding:16px}.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#14b8a6)}
+.shell{margin-left:292px}.topbar{position:sticky;top:0;z-index:15;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid #dbe3ee;padding:15px 40px;display:flex;justify-content:space-between}.topbar a{text-decoration:none;font-weight:800;color:#33506f;margin-left:20px}
+.hero{margin:32px 40px 0;border-radius:32px;padding:58px;background:radial-gradient(circle at 88% 10%,#2dd4bf66,transparent 34%),linear-gradient(135deg,#071426,#0b3b6e 58%,#0f766e);color:#fff;box-shadow:0 28px 70px #0b234233}
+.eyebrow{letter-spacing:.2em;font-size:12px;font-weight:900;color:#5eead4}.hero h1{font-size:clamp(44px,5.6vw,76px);line-height:1.05;margin:12px 0}.hero p{max-width:760px;color:#dbeafe;font-size:18px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.stat{background:#ffffff18;border:1px solid #ffffff2a;border-radius:16px;padding:15px 20px}.stat b{font-size:28px;display:block}.stat span{color:#bfdbfe;font-size:13px;font-weight:700}
+main{padding:36px 40px 70px}.secHead h2{font-size:38px}.secHead p{color:#52677f;max-width:800px}
+.search{width:100%;padding:16px 20px;border:2px solid #dbe3ee;border-radius:16px;font:inherit;margin:22px 0}
+.libraryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.bookCard{background:#fff;border-radius:24px;overflow:hidden;display:flex;box-shadow:0 14px 38px #0f1d3314;border:1px solid #e2e8f0;transition:.25s}.bookCard:hover{transform:translateY(-5px);box-shadow:0 24px 50px #0f1d3322}
+.spine{width:16px;background:linear-gradient(180deg,var(--c),#0b2342)}.bookBody{padding:26px;flex:1}.bookIcon{font-size:42px}.bookIcon.big{font-size:72px}
+.shelf{letter-spacing:.16em;font-size:11px;font-weight:900;color:var(--c)}.bookBody h3{font-size:28px;margin:4px 0}.bookBody p{color:#52677f}
+.miniToc{margin:14px 0 18px 20px;color:#33506f;font-size:14.5px}.miniToc a{color:inherit;text-decoration:none}.miniToc a:hover{color:var(--c);font-weight:700}
+.openBtn,.ansBtn{background:var(--c,#2563eb);color:#fff;border:0;padding:13px 20px;border-radius:13px;font:inherit;font-weight:800;cursor:pointer;width:100%}.ansBtn{width:auto;margin:10px 0}
+.panel{background:#fff;border-radius:24px;padding:32px;margin-top:28px;border:1px solid #e2e8f0}.panel h2{font-size:30px;margin-bottom:10px}
+.bookPage{display:none}.bookPage.active{display:block}.back{background:#fff;border:2px solid #dbe3ee;padding:11px 18px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+.bookHero{margin-top:20px;background:linear-gradient(135deg,#071426,var(--c));color:#fff;border-radius:28px;padding:44px;display:flex;gap:26px;align-items:center}.bookHero h2{font-size:52px;line-height:1.1}.bookHero .shelf{color:#bae6fd}
+.tocBox{background:#fff;border-radius:22px;padding:30px;margin:24px 0;border:1px solid #e2e8f0}.tocBox ol{margin:14px 0 14px 24px;font-size:17px}.tocBox a{color:#1d4ed8;text-decoration:none;font-weight:700}
+.chapter{background:#fff;border-radius:26px;padding:38px;margin:26px 0;border-top:8px solid var(--c);box-shadow:0 14px 38px #0f1d3312}.chNo{letter-spacing:.16em;font-size:12px;font-weight:900;color:var(--c)}.chapter>h3{font-size:36px;margin:4px 0 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:22px;margin-bottom:18px}.box h4{margin-bottom:9px}
+.concept{background:#fffbeb;border-color:#fde68a}.definition{background:#ecfdf5;border-color:#a7f3d0}.warn{background:#fef2f2;border-color:#fecaca}.task{background:#eff6ff;border-color:#bfdbfe}
+table{width:100%;border-collapse:collapse}td{padding:10px 12px;border-bottom:1px solid #e2e8f0}pre{background:#0b1b31;color:#dbeafe;padding:18px;border-radius:14px;overflow:auto;margin:12px 0;font-size:15px;line-height:1.6}
+textarea{width:100%;min-height:110px;border:2px solid #bfdbfe;border-radius:14px;padding:14px;font:inherit;margin-top:12px}
+.answer{display:none}.answer.show{display:block}label{display:block;margin:7px 0;font-weight:700}ol{margin-left:22px}
+.flash{font-size:22px;text-align:center;padding:34px;background:#f8fafc;border-radius:18px;cursor:pointer;border:2px dashed #cbd5e1}
+select,input[type=number]{padding:12px;border:2px solid #dbe3ee;border-radius:12px;font:inherit;margin-right:10px}
+footer{padding:30px 40px;color:#64748b}
+@media(max-width:900px){.sidebar{position:static;width:auto}.shell{margin:0}.grid2{grid-template-columns:1fr}.hero,main{margin:16px;padding:26px}.bookHero{flex-direction:column;text-align:center}}
+.dashGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.dashCard{background:linear-gradient(135deg,#0b2342,#0f766e);color:#fff;border-radius:18px;padding:20px}
+.dashCard small{color:#bae6fd;font-weight:800;letter-spacing:.08em}
+.dashCard b{font-size:26px;display:block;margin:6px 0}
+.rankRow{display:grid;grid-template-columns:150px 1fr 170px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #e2e8f0}
+.rankBar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.rankBar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#14b8a6)}
+.bookStats,.chStats{margin:14px 0;background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;color:#0c4a6e}
+.chStats{display:inline-block}
+.resetBtn{background:#fff;border:2px solid #fecaca;color:#b91c1c;padding:10px 16px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+@media(max-width:900px){.rankRow{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="top"><b>📚 AI Study Helper</b><div><a href="https://khalidh25.github.io/khalid-portfolio/">Portfolio</a><a href="https://github.com/khalidh25">GitHub</a></div></div>
-<div class="hero"><h1>Har Subject ki Apni Book</h1><p>Khalid ke liye complete study library. Ek book kholo, chapter by chapter parho, example solve samjho, phir task khud likh kar practice karo. Clear hai kya parhna hai, kis ki practice karni hai.</p></div></header>
-<nav class="books"><button onclick="showHome()">🏠 All Books</button><button onclick="openBook('swift')">🍎 Swift</button><button onclick="openBook('cpp')">⚙️ C++</button><button onclick="openBook('python')">🐍 Python</button><button onclick="openBook('java')">☕ Java / OOP</button><button onclick="openBook('dld')">🔌 DLD</button><button onclick="openBook('english')">📚 English</button><button onclick="openBook('calculus')">∫ Calculus</button><button onclick="showHome();document.getElementById('planner').scrollIntoView()">🗓 Planner</button><button onclick="showHome();document.getElementById('flash').scrollIntoView()">🃏 Flashcards</button></nav>
-<main><div id="home"><h2>📚 Books Library</h2><p class="muted">7 complete books — har book me 4 chapters, har chapter me Basic + Example + Task + Practice checklist.</p><div class="grid"><article class="bookcard" style="--c:#f05138"><div class="icon">🍎</div><h3>Swift Book</h3><p>iOS app language. Apple apps banana seekho.</p><p class="muted"><b>Kya parhna hai:</b> Variables, conditions, loops, functions, classes</p><button onclick="openBook('swift')">Open Swift Book →</button></article><article class="bookcard" style="--c:#00599c"><div class="icon">⚙️</div><h3>C++ Book</h3><p>Fast language. Games, software, problem solving.</p><p class="muted"><b>Kya parhna hai:</b> Input/output, loops, arrays, functions, OOP</p><button onclick="openBook('cpp')">Open C++ Book →</button></article><article class="bookcard" style="--c:#3776ab"><div class="icon">🐍</div><h3>Python Book</h3><p>Easy language. AI, data, websites.</p><p class="muted"><b>Kya parhna hai:</b> Variables, lists, loops, functions, files</p><button onclick="openBook('python')">Open Python Book →</button></article><article class="bookcard" style="--c:#e76f00"><div class="icon">☕</div><h3>Java / OOP Book</h3><p>University OOP subject. Classes aur objects.</p><p class="muted"><b>Kya parhna hai:</b> Class, object, constructor, inheritance, polymorphism</p><button onclick="openBook('java')">Open Java / OOP Book →</button></article><article class="bookcard" style="--c:#7c3aed"><div class="icon">🔌</div><h3>DLD Book</h3><p>Digital Logic Design. Gates, adders, circuits.</p><p class="muted"><b>Kya parhna hai:</b> NOT AND OR, NAND NOR, XOR, half/full adder, comparator</p><button onclick="openBook('dld')">Open DLD Book →</button></article><article class="bookcard" style="--c:#059669"><div class="icon">📚</div><h3>English Book</h3><p>Reading, writing, vocabulary, exam answers.</p><p class="muted"><b>Kya parhna hai:</b> Paragraph, essay, summary, vocabulary, grammar</p><button onclick="openBook('english')">Open English Book →</button></article><article class="bookcard" style="--c:#dc2626"><div class="icon">∫</div><h3>Calculus Book</h3><p>Limits, derivatives, integration shortcuts.</p><p class="muted"><b>Kya parhna hai:</b> Limit, continuity, derivative rules, integration</p><button onclick="openBook('calculus')">Open Calculus Book →</button></article></div>
-<div class="panel" id="planner"><h2>🗓 Study Planner</h2><p>Subject aur hours choose karo, plan ban jayega.</p><select id="ps"><option>Swift</option><option>C++</option><option>Python</option><option>Java / OOP</option><option>DLD</option><option>English</option><option>Calculus</option></select><input id="ph" type="number" value="2" min="1" max="8"> hours <button onclick="plan()">Make Plan</button><div id="planout"></div></div>
-<div class="panel" id="flash"><h2>🃏 Flashcards</h2><p class="muted">Card par click karo answer ke liye.</p><div class="flash" id="fc" onclick="flip()"></div><p style="text-align:center;margin-top:14px"><button onclick="next()">Next Card →</button> <span id="cnt"></span></p></div>
-<div class="panel"><h2>✅ Kaise parhna hai?</h2><p><b>Step 1:</b> Ek book kholo. <b>Step 2:</b> Chapter ka Basic parho. <b>Step 3:</b> Example code parho, Show Answer se samjho. <b>Step 4:</b> Task khud likho bina dekhe. <b>Step 5:</b> Teeno tick lagao, phir next chapter.</p></div></div>
-<section class="book" id="book-swift" style="--c:#f05138"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">🍎</div><div><p class="tag">COMPLETE BOOK</p><h2>Swift</h2><p>iOS app language. Apple apps banana seekho.</p>
- <p><b>Roadmap:</b> Variables, conditions, loops, functions, classes</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">var name = &quot;Khalid&quot;
-let age = 20
-print(&quot;Hi \(name), age \(age)&quot;)</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Basics: var, let, print</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>var change hota hai, let fixed rehta hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>var city=&quot;Larkano&quot;
-let country=&quot;Pakistan&quot;
-print(city,country)</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apna name aur university print karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Conditions & Loops</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>if se decision, for loop se repeat.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>for i in 1...5 { print(i) }</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>1 se 10 tak numbers print karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Functions</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Function ek kaam bar bar karta hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>func add(a:Int,b:Int)-&gt;Int{ return a+b }
-print(add(a:2,b:3))</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Multiply ka function banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Classes</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Class blueprint hai, object uski copy.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>class Student{ var name=&quot;&quot; }
-let s=Student(); s.name=&quot;Khalid&quot;</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Book class banao: title, pages.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-cpp" style="--c:#00599c"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">⚙️</div><div><p class="tag">COMPLETE BOOK</p><h2>C++</h2><p>Fast language. Games, software, problem solving.</p>
- <p><b>Roadmap:</b> Input/output, loops, arrays, functions, OOP</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">#include &lt;iostream&gt;
+<aside class="sidebar"><div class="logo"><div class="logoMark">📚</div><div><b>AI Study Helper</b><small>STUDY LIBRARY</small></div></div>
+<div class="sideNote"><b>What is this library?</b><br>Just like a real library, every subject has its own complete book — a table of contents, then detailed chapters in order.</div>
+<p class="sideLabel">📖 LIBRARY — BOOKS</p><nav class="sideNav"><button onclick="go('library')">🏠 Library Home<span>6 books</span></button><button onclick="go('swift')">🍎 Swift<span>9 ch</span></button><button onclick="go('cpp')">⚙️ C++<span>9 ch</span></button><button onclick="go('python')">🐍 Python<span>9 ch</span></button><button onclick="go('java')">☕ Java / OOP<span>9 ch</span></button><button onclick="go('html')">🌐 HTML<span>9 ch</span></button><button onclick="go('javascript')">✨ JavaScript<span>9 ch</span></button></nav>
+<p class="sideLabel">🛠 TOOLS</p><nav class="sideNav"><button onclick="go('library');setTimeout(()=>document.getElementById('dashboard').scrollIntoView(),50)">📊 My Dashboard</button><button onclick="go('library');setTimeout(()=>document.getElementById('planner').scrollIntoView(),50)">🗓 Study Planner</button><button onclick="go('library');setTimeout(()=>document.getElementById('flash').scrollIntoView(),50)">🃏 Flashcards</button></nav>
+<div class="progressBox"><b>Your Progress</b><div class="bar"><i id="barFill"></i></div><small id="progText">0 / 162 ticks</small></div></aside>
+<div class="shell"><div class="topbar"><b>AI Study Helper — Study Library</b><nav><a href="#" onclick="go('library');return false">Library</a><a href="https://khalidh25.github.io/khalid-portfolio/">Portfolio</a><a href="https://github.com/khalidh25">GitHub</a></nav></div>
+<div id="page-library">
+<header class="hero"><p class="eyebrow">COMPLETE STUDY LIBRARY · BY KHALID HUSSAIN</p><h1>Learn deeply.<br>Practice confidently.</h1>
+<p>Your complete study library for programming subjects. Every subject has its own complete book with detailed chapters: key concepts, definitions, component roles, step-by-step explanations, worked examples, and practice tasks.</p>
+<div class="stats"><div class="stat"><b>6</b><span>Complete Books</span></div><div class="stat"><b>54</b><span>Full Chapters</span></div><div class="stat"><b>54</b><span>Practice Tasks</span></div><div class="stat"><b>12</b><span>Flashcards</span></div></div></header>
+<main><div class="secHead"><h2>📚 The Library — Choose Your Book</h2><p>Each book sits on its own shelf below. Open a book, review its Table of Contents, then study from Chapter 1 in order. Complete the practice task at the end of every chapter and tick your progress.</p></div>
+<input class="search" placeholder="🔍 Search subjects — Swift, HTML, JavaScript..." oninput="document.querySelectorAll('.bookCard').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(this.value.toLowerCase())?'flex':'none')">
+<div class="libraryGrid"><article class="bookCard" style="--c:#f97316"><div class="spine"></div><div class="bookBody"><div class="bookIcon">🍎</div><p class="shelf">LIBRARY SHELF · 9 CHAPTERS</p><h3>Swift</h3><p>The language for iOS apps — from variables to classes, step by step.</p><ol class="miniToc"><li><a href="#swift-1">Chapter 1: Variables and Constants</a></li><li><a href="#swift-2">Chapter 2: Data Types</a></li><li><a href="#swift-3">Chapter 3: Operators</a></li><li><a href="#swift-4">Chapter 4: If / Else Decisions</a></li><li><a href="#swift-5">Chapter 5: Loops — For and While</a></li><li><a href="#swift-6">Chapter 6: Functions</a></li><li><a href="#swift-7">Chapter 7: Arrays and Dictionaries</a></li><li><a href="#swift-8">Chapter 8: Optionals</a></li><li><a href="#swift-9">Chapter 9: Classes and Structs</a></li></ol><button class="openBtn" onclick="go('swift')">Open Book →</button></div></article><article class="bookCard" style="--c:#2563eb"><div class="spine"></div><div class="bookBody"><div class="bookIcon">⚙️</div><p class="shelf">LIBRARY SHELF · 9 CHAPTERS</p><h3>C++</h3><p>The foundation of programming — from input/output to OOP.</p><ol class="miniToc"><li><a href="#cpp-1">Chapter 1: Program Structure</a></li><li><a href="#cpp-2">Chapter 2: Variables and Types</a></li><li><a href="#cpp-3">Chapter 3: Input and Operators</a></li><li><a href="#cpp-4">Chapter 4: If / Else and Switch</a></li><li><a href="#cpp-5">Chapter 5: Loops</a></li><li><a href="#cpp-6">Chapter 6: Functions</a></li><li><a href="#cpp-7">Chapter 7: Arrays and Strings</a></li><li><a href="#cpp-8">Chapter 8: Pointers Basics</a></li><li><a href="#cpp-9">Chapter 9: Classes and Objects</a></li></ol><button class="openBtn" onclick="go('cpp')">Open Book →</button></div></article><article class="bookCard" style="--c:#eab308"><div class="spine"></div><div class="bookBody"><div class="bookIcon">🐍</div><p class="shelf">LIBRARY SHELF · 9 CHAPTERS</p><h3>Python</h3><p>The easiest language — the foundation of data and AI.</p><ol class="miniToc"><li><a href="#python-1">Chapter 1: Print and Variables</a></li><li><a href="#python-2">Chapter 2: Data Types and Input</a></li><li><a href="#python-3">Chapter 3: Operators and Conditions</a></li><li><a href="#python-4">Chapter 4: Loops</a></li><li><a href="#python-5">Chapter 5: Functions</a></li><li><a href="#python-6">Chapter 6: Lists and Tuples</a></li><li><a href="#python-7">Chapter 7: Dictionaries and Sets</a></li><li><a href="#python-8">Chapter 8: Strings</a></li><li><a href="#python-9">Chapter 9: Classes and Objects</a></li></ol><button class="openBtn" onclick="go('python')">Open Book →</button></div></article><article class="bookCard" style="--c:#dc2626"><div class="spine"></div><div class="bookBody"><div class="bookIcon">☕</div><p class="shelf">LIBRARY SHELF · 9 CHAPTERS</p><h3>Java / OOP</h3><p>The OOP subject — classes, objects, inheritance, and more in full detail.</p><ol class="miniToc"><li><a href="#java-1">Chapter 1: Classes and Objects</a></li><li><a href="#java-2">Chapter 2: Constructors</a></li><li><a href="#java-3">Chapter 3: Method Overloading</a></li><li><a href="#java-4">Chapter 4: Access Modifiers</a></li><li><a href="#java-5">Chapter 5: Encapsulation</a></li><li><a href="#java-6">Chapter 6: Inheritance</a></li><li><a href="#java-7">Chapter 7: Polymorphism</a></li><li><a href="#java-8">Chapter 8: Abstraction</a></li><li><a href="#java-9">Chapter 9: Arrays, Strings, Scanner</a></li></ol><button class="openBtn" onclick="go('java')">Open Book →</button></div></article><article class="bookCard" style="--c:#ea580c"><div class="spine"></div><div class="bookBody"><div class="bookIcon">🌐</div><p class="shelf">LIBRARY SHELF · 9 CHAPTERS</p><h3>HTML</h3><p>The structure of a website — from tags to forms and semantic layout.</p><ol class="miniToc"><li><a href="#html-1">Chapter 1: What Is HTML — Page Structure</a></li><li><a href="#html-2">Chapter 2: Headings, Paragraphs and Text</a></li><li><a href="#html-3">Chapter 3: Links and Images</a></li><li><a href="#html-4">Chapter 4: Lists — Ul, Ol, Li</a></li><li><a href="#html-5">Chapter 5: Tables</a></li><li><a href="#html-6">Chapter 6: Forms and Input</a></li><li><a href="#html-7">Chapter 7: Div, Span and Semantic Tags</a></li><li><a href="#html-8">Chapter 8: Attributes — Class, Id, Style</a></li><li><a href="#html-9">Chapter 9: HTML + CSS + JS — A Complete Website</a></li></ol><button class="openBtn" onclick="go('html')">Open Book →</button></div></article><article class="bookCard" style="--c:#ca8a04"><div class="spine"></div><div class="bookBody"><div class="bookIcon">✨</div><p class="shelf">LIBRARY SHELF · 9 CHAPTERS</p><h3>JavaScript</h3><p>The language that brings websites to life — clicks, the DOM, events and more.</p><ol class="miniToc"><li><a href="#javascript-1">Chapter 1: What Is JS — Console and Variables</a></li><li><a href="#javascript-2">Chapter 2: Data Types and Operators</a></li><li><a href="#javascript-3">Chapter 3: If / Else and Ternary</a></li><li><a href="#javascript-4">Chapter 4: Loops — For, While, For-Of</a></li><li><a href="#javascript-5">Chapter 5: Functions and Arrow Functions</a></li><li><a href="#javascript-6">Chapter 6: Arrays and Array Methods</a></li><li><a href="#javascript-7">Chapter 7: Objects</a></li><li><a href="#javascript-8">Chapter 8: DOM — Changing the Page</a></li><li><a href="#javascript-9">Chapter 9: Events — Responding to Clicks</a></li></ol><button class="openBtn" onclick="go('javascript')">Open Book →</button></div></article></div>
+<section class="panel" id="dashboard"><h2>📊 My Study Dashboard</h2><p>This is your personal study report — which book you have read most and which you have practised most. Opening and reading a chapter counts as <b>Read</b>, writing in the task box counts as <b>Practice</b>, and ticking boxes builds your progress. Everything is saved in this browser.</p><div class="dashGrid" id="dashCards"></div><h3>🏆 Book Rankings — most read / most practised first</h3><div id="rankList"></div><h3 style="margin-top:22px">🔥 Most Read Chapters</h3><div id="topChapters"></div><br><button class="resetBtn" onclick="resetTracking()">🗑 Reset Tracking</button></section>
+<section class="panel"><h2>✅ How to Study</h2><ol><li>Choose a book and review its Table of Contents.</li><li>Read the chapter <b>Key Concept</b> for a clear explanation.</li><li>Learn the <b>Definition</b> — the precise wording for exams and viva.</li><li>Use the <b>Component Roles</b> table and <b>How It Works</b> steps to understand what happens internally.</li><li>Study the worked example line by line, then complete the <b>Practice Task</b> without looking.</li><li>Check with Show Answer, tick your progress, and move to the next chapter.</li></ol></section>
+<section class="panel" id="planner"><h2>🗓 Study Planner</h2><p>Choose a subject and number of hours to generate an hour-by-hour study plan.</p><br>
+<select id="pSub"><option>Swift</option><option>C++</option><option>Python</option><option>Java / OOP</option><option>HTML</option><option>JavaScript</option></select><input type="number" id="pHrs" value="2" min="1" max="8">
+<button class="ansBtn" style="--c:#2563eb" onclick="plan()">Create Plan</button><div id="planOut" style="margin-top:16px"></div></section>
+<section class="panel" id="flash"><h2>🃏 Flashcards</h2><p>Click the card to reveal the answer.</p><br><div class="flash" id="flashCard" onclick="flip()"></div><br>
+<button class="ansBtn" style="--c:#0f766e" onclick="nextCard()">Next Card →</button> <span id="flashCount"></span></section>
+</main></div>
+<main><section class="bookPage" id="book-swift" style="--c:#f97316"><button class="back" onclick="go('library')">← Back to Library</button>
+    <div class="bookHero"><div class="bookIcon big">🍎</div><div><p class="shelf">COMPLETE BOOK · 9 CHAPTERS</p><h2>Swift</h2><p>The language for iOS apps — from variables to classes, step by step.</p></div></div>
+    <div class="tocBox"><h3>📚 Table of Contents</h3><ol><li><a href="#swift-1">Chapter 1: Variables and Constants</a></li><li><a href="#swift-2">Chapter 2: Data Types</a></li><li><a href="#swift-3">Chapter 3: Operators</a></li><li><a href="#swift-4">Chapter 4: If / Else Decisions</a></li><li><a href="#swift-5">Chapter 5: Loops — For and While</a></li><li><a href="#swift-6">Chapter 6: Functions</a></li><li><a href="#swift-7">Chapter 7: Arrays and Dictionaries</a></li><li><a href="#swift-8">Chapter 8: Optionals</a></li><li><a href="#swift-9">Chapter 9: Classes and Structs</a></li></ol><p>Study each chapter in order: Key Concept → Definition → Component Roles → How It Works → Worked Example → Practice Task.</p></div>
+    <article class="chapter" id="swift-1" style="--c:#f97316"><p class="chNo">CHAPTER 1 OF 9</p><h3>Variables and Constants</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A variable is a container whose value can change (var); a constant is a sealed container (let).</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>var declares a mutable variable; let declares a constant whose value cannot change.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>var</b></td><td>stores a changeable value</td></tr><tr><td><b>let</b></td><td>fixed value; it cannot change</td></tr><tr><td><b>print</b></td><td>displays on the screen</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The computer creates a container</li><li>stores the value</li><li>print reads and displays the value</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Changing the value of a let — this causes an error.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>var age = 20
+age = 21
+let city = &quot;Larkano&quot;
+print(age, city)</pre><p><b>Line-by-line explanation:</b> var age: a container named age storing 20. age = 21: the old value is replaced. let city: fixed. print: display both.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Write your name using let and your age using var, increase age by 1, and print them.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let name = &quot;Khalid&quot;
+var age = 20
+age += 1
+print(name, age)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-2" style="--c:#f97316"><p class="chNo">CHAPTER 2 OF 9</p><h3>Data Types</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>Every value has a type: Int for whole numbers, Double for decimals, String for text, and Bool for true/false.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Swift is type-safe: Int, Double, String and Bool are basic types.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>Int</b></td><td>whole number</td></tr><tr><td><b>Double</b></td><td>decimal number</td></tr><tr><td><b>String</b></td><td>text</td></tr><tr><td><b>Bool</b></td><td>true/false</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The value is examined</li><li>its type is determined</li><li>an error occurs for the wrong type</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Storing 3.5 in an Int.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let marks: Int = 85
+let gpa: Double = 3.5
+let passed: Bool = true
+print(marks, gpa, passed)</pre><p><b>Line-by-line explanation:</b> Writing the type tells the computer what may be stored in the container.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Write your height as a Double, your name as a String, and student status as a Bool.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let height: Double = 5.8
+let name: String = &quot;Khalid&quot;
+let student: Bool = true</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-3" style="--c:#f97316"><p class="chNo">CHAPTER 3 OF 9</p><h3>Operators</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>Operators perform calculations: + - * / and % gives the remainder. == checks equality.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Arithmetic operators perform calculations; % gives remainder; == compares equality.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>+ - * /</b></td><td>calculation</td></tr><tr><td><b>%</b></td><td>remainder</td></tr><tr><td><b>==</b></td><td>is it equal?</td></tr><tr><td><b>!=</b></td><td>is it not equal?</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Left value</li><li>operator performs its operation</li><li>result is produced</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Confusing = and ==: = assigns a value, while == checks equality.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let a = 17, b = 5
+print(a + b, a % b, a == b)</pre><p><b>Line-by-line explanation:</b> 17 + 5 = 22, 17 % 5 leaves 2, and a == b is false.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print the sum and remainder of 10 and 3.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">print(10 + 3, 10 % 3)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-4" style="--c:#f97316"><p class="chNo">CHAPTER 4 OF 9</p><h3>If / Else Decisions</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>If the condition is true, the if block runs; otherwise, the else block runs. The computer makes the decision.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>if-else executes one block based on a Boolean condition.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>if</b></td><td>checks the condition</td></tr><tr><td><b>else</b></td><td>otherwise do this</td></tr><tr><td><b>else if</b></td><td>another condition</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Check the condition</li><li>true: if block</li><li>false: else block</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Writing = in a condition; == is required.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let marks = 72
+if marks &gt;= 50 { print(&quot;Pass&quot;) } else { print(&quot;Fail&quot;) }</pre><p><b>Line-by-line explanation:</b> 72 &gt;= 50 is true, so Pass is printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print Adult if age is 18 or above, otherwise print Minor.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let age = 20
+if age &gt;= 18 { print(&quot;Adult&quot;) } else { print(&quot;Minor&quot;) }</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-5" style="--c:#f97316"><p class="chNo">CHAPTER 5 OF 9</p><h3>Loops — For and While</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A loop repeats work without rewriting it. A for loop runs a fixed number of times; a while loop runs while its condition holds.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A loop repeats code; for-in iterates a range, while repeats while condition is true.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>for i in 1...5</b></td><td>from 1 to 5</td></tr><tr><td><b>while</b></td><td>while the condition is true</td></tr><tr><td><b>i += 1</b></td><td>increase the counter</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Start the counter</li><li>perform the work</li><li>increase the counter</li><li>check the condition and repeat</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Not updating the counter in a while loop — this creates an infinite loop.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>for i in 1...5 { print(i) }
+var n = 3
+while n &gt; 0 { print(n); n -= 1 }</pre><p><b>Line-by-line explanation:</b> The for loop prints 1–5. The while loop prints 3, 2, 1 and then stops.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print the even numbers from 1 to 10.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">for i in 1...10 where i % 2 == 0 { print(i) }</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-6" style="--c:#f97316"><p class="chNo">CHAPTER 6 OF 9</p><h3>Functions</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A function is like a machine: provide input, it performs work, and it gives output. Write it once and use it repeatedly.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A function is a reusable block that can take parameters and return a value.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>func</b></td><td>creates a function</td></tr><tr><td><b>parameter</b></td><td>input</td></tr><tr><td><b>return</b></td><td>sends output back</td></tr><tr><td><b>call</b></td><td>runs the function</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The function is called</li><li>input is passed</li><li>work is performed</li><li>the result is returned</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting return when a value is required.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>func add(_ a: Int, _ b: Int) -&gt; Int { return a + b }
+print(add(4, 6))</pre><p><b>Line-by-line explanation:</b> add(4, 6) is called, 10 is returned, and 10 is printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a square function that returns the square of a number.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">func square(_ n: Int) -&gt; Int { return n * n }
+print(square(5))</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-7" style="--c:#f97316"><p class="chNo">CHAPTER 7 OF 9</p><h3>Arrays and Dictionaries</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An array is an ordered list, indexed from 0. A dictionary contains key-value pairs, such as name: marks.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>An array is an ordered collection; a dictionary stores key-value pairs.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>array [ ]</b></td><td>list</td></tr><tr><td><b>index</b></td><td>position, starting from 0</td></tr><tr><td><b>dictionary</b></td><td>key: value</td></tr><tr><td><b>append</b></td><td>adds at the end</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The list is created</li><li>an item is accessed by index</li><li>append adds a new item</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Assuming indexing starts at 1 — the first item is at index 0.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>var subjects = [&quot;OOP&quot;, &quot;HTML&quot;]
+subjects.append(&quot;English&quot;)
+print(subjects[0], subjects.count)
+let marks = [&quot;OOP&quot;: 85]
+print(marks[&quot;OOP&quot;] ?? 0)</pre><p><b>Line-by-line explanation:</b> subjects[0] is OOP, count is 3, and the dictionary gives 85.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Store three friends&#x27; names in an array and print the second name.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let friends = [&quot;Ali&quot;, &quot;Sara&quot;, &quot;Ahmed&quot;]
+print(friends[1])</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-8" style="--c:#f97316"><p class="chNo">CHAPTER 8 OF 9</p><h3>Optionals</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An optional may contain a value or may contain no value (nil). It is marked with ? and must be unwrapped safely.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>An optional may contain a value or nil; unwrap safely with if let.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>?</b></td><td>optional marker</td></tr><tr><td><b>nil</b></td><td>no value</td></tr><tr><td><b>if let</b></td><td>unwrap safely</td></tr><tr><td><b>??</b></td><td>default value</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Check the value</li><li>if present, use it</li><li>if absent, use the default or skip</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Force-unwrapping with ! causes a crash when the value is nil.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>var nickname: String? = nil
+print(nickname ?? &quot;No name&quot;)
+nickname = &quot;Khalid&quot;
+if let n = nickname { print(n) }</pre><p><b>Line-by-line explanation:</b> First it is nil, so the default is printed. Then it has a value, and if let unwraps it.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create an optional city and provide a default value using ??.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">var city: String? = nil
+print(city ?? &quot;Larkano&quot;)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="swift-9" style="--c:#f97316"><p class="chNo">CHAPTER 9 OF 9</p><h3>Classes and Structs</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A class or struct is a blueprint; an object is the actual thing created from that blueprint. A property stores data, and a method performs work.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A class/struct is a blueprint; an object is its instance with properties and methods.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>class/struct</b></td><td>blueprint</td></tr><tr><td><b>property</b></td><td>data</td></tr><tr><td><b>method</b></td><td>work/function</td></tr><tr><td><b>init</b></td><td>setup when the object is created</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The blueprint is created</li><li>the object is created</li><li>properties and methods are used</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Calling a method without creating an object.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>struct Student { var name: String; var marks: Int
+ func result() { print(name, marks &gt;= 50 ? &quot;Pass&quot; : &quot;Fail&quot;) } }
+let s = Student(name: &quot;Khalid&quot;, marks: 85)
+s.result()</pre><p><b>Line-by-line explanation:</b> Student is the blueprint, s is the object, and result() prints Pass.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a Book struct with title and pages.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">struct Book { var title: String; var pages: Int }
+let b = Book(title: &quot;Swift&quot;, pages: 200)
+print(b.title, b.pages)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article></section><section class="bookPage" id="book-cpp" style="--c:#2563eb"><button class="back" onclick="go('library')">← Back to Library</button>
+    <div class="bookHero"><div class="bookIcon big">⚙️</div><div><p class="shelf">COMPLETE BOOK · 9 CHAPTERS</p><h2>C++</h2><p>The foundation of programming — from input/output to OOP.</p></div></div>
+    <div class="tocBox"><h3>📚 Table of Contents</h3><ol><li><a href="#cpp-1">Chapter 1: Program Structure</a></li><li><a href="#cpp-2">Chapter 2: Variables and Types</a></li><li><a href="#cpp-3">Chapter 3: Input and Operators</a></li><li><a href="#cpp-4">Chapter 4: If / Else and Switch</a></li><li><a href="#cpp-5">Chapter 5: Loops</a></li><li><a href="#cpp-6">Chapter 6: Functions</a></li><li><a href="#cpp-7">Chapter 7: Arrays and Strings</a></li><li><a href="#cpp-8">Chapter 8: Pointers Basics</a></li><li><a href="#cpp-9">Chapter 9: Classes and Objects</a></li></ol><p>Study each chapter in order: Key Concept → Definition → Component Roles → How It Works → Worked Example → Practice Task.</p></div>
+    <article class="chapter" id="cpp-1" style="--c:#2563eb"><p class="chNo">CHAPTER 1 OF 9</p><h3>Program Structure</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>Every C++ program starts from main(). #include brings in a library, cout prints output, and cin takes input.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Every C++ program starts from main(); iostream provides cin and cout.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>#include</b></td><td>bring in a library</td></tr><tr><td><b>main()</b></td><td>program start</td></tr><tr><td><b>cout</b></td><td>output</td></tr><tr><td><b>cin</b></td><td>input</td></tr><tr><td><b>;</b></td><td>ends a line</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Load the library</li><li>main runs</li><li>cout/cin perform their work</li><li>return 0 ends the program</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting ; is the most common error.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>#include &lt;iostream&gt;
 using namespace std;
-int main(){ cout&lt;&lt;&quot;Hello Khalid&quot;; }</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Basics: cout, cin</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>cout print, cin input leta hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>int age; cin&gt;&gt;age; cout&lt;&lt;age;</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Name aur age input le kar print karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Conditions & Loops</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>if/else decision, for/while repeat.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>for(int i=1;i&lt;=5;i++) cout&lt;&lt;i;</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Even numbers 2-20 print karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Arrays & Functions</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Array many values, function reusable code.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>int add(int a,int b){return a+b;}</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>5 numbers ka sum array se nikalo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>OOP in C++</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Class, object, constructor.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>class Student{public:string name;};</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Student class me marks add karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-python" style="--c:#3776ab"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">🐍</div><div><p class="tag">COMPLETE BOOK</p><h2>Python</h2><p>Easy language. AI, data, websites.</p>
- <p><b>Roadmap:</b> Variables, lists, loops, functions, files</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">name=&#x27;Khalid&#x27;
-for i in range(3):
-    print(name,i)</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Basics: print, input</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>print output, input user se leta hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>name=input(&#x27;Name: &#x27;)
-print(&#x27;Hi&#x27;,name)</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apna city input le kar print karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Lists & Loops</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>List many items rakhti hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>subjects=[&#x27;OOP&#x27;,&#x27;DLD&#x27;]
-for s in subjects: print(s)</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apne 4 subjects list me print karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Functions</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>def se function banta hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>def add(a,b): return a+b
-print(add(2,3))</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Square function banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>AI ki taraf</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Python AI/data ke liye best hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>marks=[80,90,70]
-print(sum(marks)/len(marks))</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Marks ka average nikalo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-java" style="--c:#e76f00"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">☕</div><div><p class="tag">COMPLETE BOOK</p><h2>Java / OOP</h2><p>University OOP subject. Classes aur objects.</p>
- <p><b>Roadmap:</b> Class, object, constructor, inheritance, polymorphism</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">class Student{ String name; void show(){System.out.println(name);} }</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Class & Object</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Class blueprint, object real copy.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Student s=new Student();</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Car class ka object banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Constructor & Overloading</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Constructor object banate waqt chalta hai. Overloading: same name, different parameters.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Student(String n){name=n;}</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>2 constructors banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Encapsulation & Inheritance</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Private data + getter/setter. Inheritance: child parent se leta hai.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>class Dog extends Animal{}</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Person -> Student inheritance banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Abstraction & Polymorphism</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Abstraction: sirf zaroori dikhao. Polymorphism: ek name, many forms.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>abstract class Shape{abstract void draw();}</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Shape ki 2 child classes banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-dld" style="--c:#7c3aed"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">🔌</div><div><p class="tag">COMPLETE BOOK</p><h2>DLD</h2><p>Digital Logic Design. Gates, adders, circuits.</p>
- <p><b>Roadmap:</b> NOT AND OR, NAND NOR, XOR, half/full adder, comparator</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">AND: output 1 only when A=1 and B=1
-OR: output 1 when any input is 1</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>NOT, AND, OR Gates</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>NOT ulta, AND dono 1 to 1, OR koi 1 to 1.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>A=1,B=0 =&gt; AND=0, OR=1, NOT A=0</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Truth table AND/OR ki banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>NAND, NOR, XOR, XNOR</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>NAND/NOR universal gates. XOR opposite par 1, XNOR same par 1.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>A=1,B=0 =&gt; XOR=1, XNOR=0</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>XOR truth table banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Half & Full Adder</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Half: 2 bits, Sum=XOR Carry=AND. Full: A+B+Cin.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>1+1 =&gt; Sum 0, Carry 1</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Full adder table banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Comparator 74LS85</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Compare karta hai A>B, A=B, A<B. 4-bit IC.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>A=5,B=3 =&gt; A&gt;B =1</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>8-bit comparator 2 IC se samjhao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-english" style="--c:#059669"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">📚</div><div><p class="tag">COMPLETE BOOK</p><h2>English</h2><p>Reading, writing, vocabulary, exam answers.</p>
- <p><b>Roadmap:</b> Paragraph, essay, summary, vocabulary, grammar</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">A good paragraph: topic sentence + 3 points + conclusion.</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Paragraph Writing</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Topic sentence, points, conclusion.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Education is important. It gives knowledge...</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apni university par paragraph likho.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Summary / Comprehension</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Main points apne words me, short.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Read -&gt; underline points -&gt; write short</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Ek paragraph ki 3 line summary likho.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Vocabulary</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Roz 5 words, sentence me use karo.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Opportunity = mauqa. This is a good opportunity.</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>5 new words sentence ke saath likho.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Essay / Report</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Intro, body points, conclusion.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Intro: topic. Body: 3 points. End: conclusion.</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>AI in Education par essay outline banao.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-calculus" style="--c:#dc2626"><button class="back" onclick="showHome()">← All Books</button>
- <div class="bookhero"><div class="icon big">∫</div><div><p class="tag">COMPLETE BOOK</p><h2>Calculus</h2><p>Limits, derivatives, integration shortcuts.</p>
- <p><b>Roadmap:</b> Limit, continuity, derivative rules, integration</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
- <pre class="hero-code">d/dx (x^2) = 2x
-∫ x dx = x^2/2 + C</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Limit & Continuity</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Limit: x qareeb jaye to value kya?</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>lim x-&gt;2 (x+3)=5</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>lim x->3 (2x+1) solve karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Derivative Rules</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Power rule: d/dx x^n = n x^(n-1)</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>d/dx x^3 = 3x^2</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>d/dx (5x^2+2x) nikalo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Integration</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Derivative ka ulta. +C lazmi.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>∫3x^2 dx = x^3 + C</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>∫4x dx solve karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Shortcut Practice</h4></div>
-  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Pehle normal method, phir shortcut.</p>
-  <h5>💡 2. Example — code parho, solve samjho</h5><pre>d/dx sin x = cos x</pre>
-  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
-  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
-  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>5 derivative sums shortcut se karo.</b></p>
-  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
-  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
-  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
-  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section></main>
-<footer>Made by <b>Khalid Hussain</b>, University of Larkano · <a href="https://khalidh25.github.io/khalid-portfolio/">Portfolio</a> · <a href="https://github.com/khalidh25">GitHub</a></footer>
+int main(){ cout &lt;&lt; &quot;Hello&quot;; return 0; }</pre><p><b>Line-by-line explanation:</b> iostream is included, main runs, Hello is printed, and the program ends.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print your name and city.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">cout &lt;&lt; &quot;Khalid, Larkano&quot;;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-2" style="--c:#2563eb"><p class="chNo">CHAPTER 2 OF 9</p><h3>Variables and Types</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A variable is a container with a type: int for whole numbers, float for decimals, char for one letter, string for text, and bool for true/false.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Variables store data with a type: int, float, char, string, bool.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>int</b></td><td>whole number</td></tr><tr><td><b>float/double</b></td><td>decimal</td></tr><tr><td><b>char</b></td><td>one letter</td></tr><tr><td><b>string</b></td><td>text</td></tr><tr><td><b>bool</b></td><td>true/false</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The container is created</li><li>the value is stored</li><li>the value is used</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Storing a decimal in an int — the fractional part is discarded.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>int age = 20; double gpa = 3.5; string name = &quot;Khalid&quot;;
+cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; age &lt;&lt; &quot; &quot; &lt;&lt; gpa;</pre><p><b>Line-by-line explanation:</b> Three containers, three types, printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Write marks as an int and percentage as a double, then print them.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int marks = 85; double per = 85.0; cout &lt;&lt; marks &lt;&lt; &quot; &quot; &lt;&lt; per;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-3" style="--c:#2563eb"><p class="chNo">CHAPTER 3 OF 9</p><h3>Input and Operators</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>cin takes a value from the keyboard. + - * / % perform calculations, and == checks equality.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>cin reads input; arithmetic operators calculate, % gives remainder.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>cin &gt;&gt;</b></td><td>take input</td></tr><tr><td><b>cout &lt;&lt;</b></td><td>give output</td></tr><tr><td><b>%</b></td><td>remainder</td></tr><tr><td><b>++</b></td><td>increase by 1</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The user types</li><li>the value enters the container</li><li>calculation is performed</li><li>the result is printed</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Reversing &lt;&lt; with cin and &gt;&gt; with cout.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>int a, b; cin &gt;&gt; a &gt;&gt; b;
+cout &lt;&lt; a + b &lt;&lt; &quot; &quot; &lt;&lt; a % b;</pre><p><b>Line-by-line explanation:</b> Two numbers are taken, and their sum and remainder are printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print the product of two numbers.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int a,b; cin&gt;&gt;a&gt;&gt;b; cout&lt;&lt;a*b;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-4" style="--c:#2563eb"><p class="chNo">CHAPTER 4 OF 9</p><h3>If / Else and Switch</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>Decisions are made with if/else based on a condition. Switch checks several options for one value.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>if-else and switch select code based on conditions/values.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>if</b></td><td>condition</td></tr><tr><td><b>else if</b></td><td>another condition</td></tr><tr><td><b>switch</b></td><td>cases for a value</td></tr><tr><td><b>break</b></td><td>stop the switch</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Check the condition</li><li>run the matching block</li><li>skip the rest</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting break in a switch — the next case also runs.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>int marks = 72;
+if (marks &gt;= 80) cout &lt;&lt; &quot;A&quot;;
+else if (marks &gt;= 50) cout &lt;&lt; &quot;Pass&quot;;
+else cout &lt;&lt; &quot;Fail&quot;;</pre><p><b>Line-by-line explanation:</b> 72 falls in the second condition, so Pass is printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>State whether a number is positive, negative, or zero.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int n; cin&gt;&gt;n; if(n&gt;0) cout&lt;&lt;&quot;Positive&quot;; else if(n&lt;0) cout&lt;&lt;&quot;Negative&quot;; else cout&lt;&lt;&quot;Zero&quot;;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-5" style="--c:#2563eb"><p class="chNo">CHAPTER 5 OF 9</p><h3>Loops</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A for loop runs a fixed number of times, a while loop runs while its condition holds, and a do-while loop runs at least once.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Loops repeat code: for, while, do-while.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>for</b></td><td>counter loop</td></tr><tr><td><b>while</b></td><td>condition loop</td></tr><tr><td><b>do-while</b></td><td>work first, then check</td></tr><tr><td><b>break/continue</b></td><td>stop/skip</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Counter</li><li>work</li><li>update</li><li>check and repeat</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting i++ — this creates an infinite loop.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>for (int i = 1; i &lt;= 5; i++) cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+int n = 3; while (n &gt; 0) { cout &lt;&lt; n; n--; }</pre><p><b>Line-by-line explanation:</b> 1–5 are printed, then 3 2 1.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print the multiplication table of 5.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">for(int i=1;i&lt;=10;i++) cout&lt;&lt;5*i&lt;&lt;&quot; &quot;;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-6" style="--c:#2563eb"><p class="chNo">CHAPTER 6 OF 9</p><h3>Functions</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A function is like a machine: parameters are the input, it performs work, and return gives the output. A prototype declares it in advance.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A function is a reusable block with parameters and return value.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>return type</b></td><td>output type</td></tr><tr><td><b>parameter</b></td><td>input</td></tr><tr><td><b>return</b></td><td>sends a value back</td></tr><tr><td><b>void</b></td><td>no return value</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Call</li><li>input</li><li>work</li><li>return</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Writing a function after main without a prototype.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>int add(int a, int b){ return a + b; }
+int main(){ cout &lt;&lt; add(4, 6); }</pre><p><b>Line-by-line explanation:</b> add(4, 6) = 10 is printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a max function for two numbers.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int maxNum(int a,int b){ return a&gt;b?a:b; }</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-7" style="--c:#2563eb"><p class="chNo">CHAPTER 7 OF 9</p><h3>Arrays and Strings</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An array is a list of one type, indexed from 0. A string is text, and length() gives its size.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>An array stores same-type values by index starting at 0.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>int arr[5]</b></td><td>5 containers</td></tr><tr><td><b>arr[0]</b></td><td>first item</td></tr><tr><td><b>length()</b></td><td>text size</td></tr><tr><td><b>for loop</b></td><td>visit all items</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The list is created</li><li>access by index</li><li>print all items with a loop</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Accessing arr[3] when the size is 3 — it is out of range.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>int marks[3] = {85, 72, 90};
+for (int i = 0; i &lt; 3; i++) cout &lt;&lt; marks[i] &lt;&lt; &quot; &quot;;</pre><p><b>Line-by-line explanation:</b> 85 72 90 are printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Find the sum of 5 numbers using an array.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int a[5]={1,2,3,4,5},s=0; for(int i=0;i&lt;5;i++) s+=a[i]; cout&lt;&lt;s;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-8" style="--c:#2563eb"><p class="chNo">CHAPTER 8 OF 9</p><h3>Pointers Basics</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A pointer stores the address of a container. &amp; gives the address, and * gives the value stored at that address.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A pointer stores a memory address; &amp; gets address, * dereferences.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&amp;</b></td><td>get the address</td></tr><tr><td><b>*ptr</b></td><td>value at the address</td></tr><tr><td><b>int* p</b></td><td>pointer container</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The variable is created</li><li>its address is obtained</li><li>the pointer stores it</li><li>* accesses the value</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using a pointer without an address — this causes a crash.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>int x = 10; int* p = &amp;x;
+cout &lt;&lt; *p; *p = 20; cout &lt;&lt; x;</pre><p><b>Line-by-line explanation:</b> p points to x, and *p = 20 makes x equal to 20.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print a variable&#x27;s value using a pointer.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int y=7; int* q=&amp;y; cout&lt;&lt;*q;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="cpp-9" style="--c:#2563eb"><p class="chNo">CHAPTER 9 OF 9</p><h3>Classes and Objects</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A class is a blueprint and an object is the actual thing. private data is hidden, public members are accessible to all, and the constructor runs as soon as the object is created.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A class is a blueprint; objects have data members and member functions.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>class</b></td><td>blueprint</td></tr><tr><td><b>private</b></td><td>hidden</td></tr><tr><td><b>public</b></td><td>accessible</td></tr><tr><td><b>constructor</b></td><td>setup</td></tr><tr><td><b>object</b></td><td>actual thing</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The class is created</li><li>the object is created</li><li>the constructor performs setup</li><li>methods are used</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting ; at the end of a class.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Student{ public: string name; int marks;
+ void show(){ cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; marks; } };
+int main(){ Student s; s.name=&quot;Khalid&quot;; s.marks=85; s.show(); }</pre><p><b>Line-by-line explanation:</b> s is the object, its data is set, and show prints it.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a Car class with brand and speed.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">class Car{public: string brand; int speed;};</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article></section><section class="bookPage" id="book-python" style="--c:#eab308"><button class="back" onclick="go('library')">← Back to Library</button>
+    <div class="bookHero"><div class="bookIcon big">🐍</div><div><p class="shelf">COMPLETE BOOK · 9 CHAPTERS</p><h2>Python</h2><p>The easiest language — the foundation of data and AI.</p></div></div>
+    <div class="tocBox"><h3>📚 Table of Contents</h3><ol><li><a href="#python-1">Chapter 1: Print and Variables</a></li><li><a href="#python-2">Chapter 2: Data Types and Input</a></li><li><a href="#python-3">Chapter 3: Operators and Conditions</a></li><li><a href="#python-4">Chapter 4: Loops</a></li><li><a href="#python-5">Chapter 5: Functions</a></li><li><a href="#python-6">Chapter 6: Lists and Tuples</a></li><li><a href="#python-7">Chapter 7: Dictionaries and Sets</a></li><li><a href="#python-8">Chapter 8: Strings</a></li><li><a href="#python-9">Chapter 9: Classes and Objects</a></li></ol><p>Study each chapter in order: Key Concept → Definition → Component Roles → How It Works → Worked Example → Practice Task.</p></div>
+    <article class="chapter" id="python-1" style="--c:#eab308"><p class="chNo">CHAPTER 1 OF 9</p><h3>Print and Variables</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>print() displays output. A variable is a container, and there is no need to declare its type; Python understands it automatically.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>print() displays output; variables are created by assignment without type declaration.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>print()</b></td><td>display</td></tr><tr><td><b>=</b></td><td>assign a value</td></tr><tr><td><b>#</b></td><td>comment</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Value is stored in the variable</li><li>print() reads it</li><li>Displayed on the screen</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Confusing = with ==.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>name = &quot;Khalid&quot;
+age = 20
+print(name, age)</pre><p><b>Line-by-line explanation:</b> name and age are variables; print() displays both.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print your name, city, and age.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">print(&quot;Khalid&quot;, &quot;Larkano&quot;, 20)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-2" style="--c:#eab308"><p class="chNo">CHAPTER 2 OF 9</p><h3>Data Types and Input</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>int, float, str, and bool. input() always returns text; use int() to convert it to a number.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>input() returns a string; convert with int() or float().</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>int()</b></td><td>convert to a number</td></tr><tr><td><b>float()</b></td><td>decimal number</td></tr><tr><td><b>str()</b></td><td>text</td></tr><tr><td><b>type()</b></td><td>show the type</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>User types input</li><li>Text is received</li><li>Value is converted</li><li>Calculation is performed</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using + directly on input() without int().</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>age = int(input(&quot;Age: &quot;))
+print(age + 1)</pre><p><b>Line-by-line explanation:</b> The input text was converted to an integer, then 1 was added and printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Take two numbers as input and print their sum.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">a=int(input()); b=int(input()); print(a+b)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-3" style="--c:#eab308"><p class="chNo">CHAPTER 3 OF 9</p><h3>Operators and Conditions</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>+ - * / % // ** perform calculations. if/elif/else make decisions, and indentation (spaces) defines a block.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Python uses indentation for blocks; if-elif-else for decisions.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>%</b></td><td>remainder</td></tr><tr><td><b>//</b></td><td>whole-number division</td></tr><tr><td><b>**</b></td><td>power</td></tr><tr><td><b>elif</b></td><td>second condition</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Check the condition</li><li>Execute the true block</li><li>Skip the rest</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Incorrect indentation causes an IndentationError.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>marks = 72
+if marks &gt;= 80: print(&quot;A&quot;)
+elif marks &gt;= 50: print(&quot;Pass&quot;)
+else: print(&quot;Fail&quot;)</pre><p><b>Line-by-line explanation:</b> 72 falls in the Pass block.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Check whether a number is even or odd.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">n=7
+print(&quot;Even&quot; if n%2==0 else &quot;Odd&quot;)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-4" style="--c:#eab308"><p class="chNo">CHAPTER 4 OF 9</p><h3>Loops</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>for runs through a range, while runs until its condition becomes false. break stops the loop, continue skips an iteration.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>for iterates over a sequence/range; while repeats on condition.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>range(5)</b></td><td>0-4</td></tr><tr><td><b>break</b></td><td>stop</td></tr><tr><td><b>continue</b></td><td>skip</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Process one item at a time</li><li>Perform the task</li><li>Move to the next item</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>range(5) goes up to 4, not 5.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>for i in range(1, 6): print(i)
+n = 3
+while n &gt; 0: print(n); n -= 1</pre><p><b>Line-by-line explanation:</b> 1-5 are printed, then 3, 2, 1.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Calculate the sum of 1 to 10 using a loop.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">s=0
+for i in range(1,11): s+=i
+print(s)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-5" style="--c:#eab308"><p class="chNo">CHAPTER 5 OF 9</p><h3>Functions</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>def creates a function, return sends back output. Like a machine, it can be reused repeatedly.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>def defines a function; return sends a value back.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>def</b></td><td>create a function</td></tr><tr><td><b>parameter</b></td><td>input</td></tr><tr><td><b>return</b></td><td>output</td></tr><tr><td><b>default value</b></td><td>preset value</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Call is made</li><li>Input is passed</li><li>Task is performed</li><li>Value is returned</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using print instead of return — the value is not returned.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>def add(a, b): return a + b
+print(add(4, 6))</pre><p><b>Line-by-line explanation:</b> 10 is printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a square function.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">def square(n): return n*n
+print(square(5))</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-6" style="--c:#eab308"><p class="chNo">CHAPTER 6 OF 9</p><h3>Lists and Tuples</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A list can change [ ], a tuple is fixed ( ). Indexing starts at 0, and append adds an item.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A list is mutable ordered collection; a tuple is immutable.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>append</b></td><td>add an item</td></tr><tr><td><b>len()</b></td><td>size</td></tr><tr><td><b>sort()</b></td><td>sort in order</td></tr><tr><td><b>index 0</b></td><td>first item</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>List is created</li><li>Item is accessed</li><li>append/sort is applied</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Trying to change a tuple.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>subjects = [&quot;OOP&quot;, &quot;HTML&quot;]
+subjects.append(&quot;English&quot;)
+print(subjects[0], len(subjects))</pre><p><b>Line-by-line explanation:</b> OOP and 3 are printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Store 3 numbers in a list and print the maximum.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">nums=[4,9,2]; print(max(nums))</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-7" style="--c:#eab308"><p class="chNo">CHAPTER 7 OF 9</p><h3>Dictionaries and Sets</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A dictionary is a key:value pair collection. A set contains unique items and does not keep duplicates.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A dictionary stores key-value pairs; a set stores unique items.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>dict { }</b></td><td>key:value</td></tr><tr><td><b>keys()</b></td><td>get the keys</td></tr><tr><td><b>set</b></td><td>unique collection</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Provide a key</li><li>Receive the value</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using an incorrect key causes a KeyError; use .get().</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>marks = {&quot;OOP&quot;: 85, &quot;HTML&quot;: 72}
+print(marks[&quot;OOP&quot;])
+print(set([1,2,2,3]))</pre><p><b>Line-by-line explanation:</b> 85 is printed, and the set is {1, 2, 3}.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a dictionary with your information.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">info={&quot;name&quot;:&quot;Khalid&quot;,&quot;city&quot;:&quot;Larkano&quot;}; print(info[&quot;name&quot;])</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-8" style="--c:#eab308"><p class="chNo">CHAPTER 8 OF 9</p><h3>Strings</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A string is text. Use upper/lower, split, and f-strings to insert values into text.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Strings support slicing, methods and f-strings for formatting.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>f&quot;&quot;</b></td><td>insert a value</td></tr><tr><td><b>upper()</b></td><td>uppercase</td></tr><tr><td><b>split()</b></td><td>split</td></tr><tr><td><b>[0:3]</b></td><td>slice</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Text is created</li><li>Method is applied</li><li>New text is produced</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Joining a string and a number directly.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>name = &quot;khalid&quot;
+print(name.upper())
+print(f&quot;Hello {name}, age {20}&quot;)</pre><p><b>Line-by-line explanation:</b> KHALID and Hello khalid, age 20 are printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print your name in uppercase.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">print(&quot;khalid&quot;.upper())</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="python-9" style="--c:#eab308"><p class="chNo">CHAPTER 9 OF 9</p><h3>Classes and Objects</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A class is a blueprint, __init__ performs setup, and self refers to the object itself.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A class defines objects; __init__ initializes, self refers to the object.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>class</b></td><td>blueprint</td></tr><tr><td><b>__init__</b></td><td>setup</td></tr><tr><td><b>self</b></td><td>this object</td></tr><tr><td><b>method</b></td><td>task/function</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Object is created</li><li>__init__ performs setup</li><li>Method is used</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting self in a method.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Student:
+ def __init__(self, name, marks): self.name, self.marks = name, marks
+ def show(self): print(self.name, self.marks)
+s = Student(&quot;Khalid&quot;, 85); s.show()</pre><p><b>Line-by-line explanation:</b> Object s was created, and show() printed its data.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a Book class.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">class Book:
+ def __init__(self,t,p): self.t,self.p=t,p
+b=Book(&quot;Python&quot;,200); print(b.t,b.p)</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article></section><section class="bookPage" id="book-java" style="--c:#dc2626"><button class="back" onclick="go('library')">← Back to Library</button>
+    <div class="bookHero"><div class="bookIcon big">☕</div><div><p class="shelf">COMPLETE BOOK · 9 CHAPTERS</p><h2>Java / OOP</h2><p>The OOP subject — classes, objects, inheritance, and more in full detail.</p></div></div>
+    <div class="tocBox"><h3>📚 Table of Contents</h3><ol><li><a href="#java-1">Chapter 1: Classes and Objects</a></li><li><a href="#java-2">Chapter 2: Constructors</a></li><li><a href="#java-3">Chapter 3: Method Overloading</a></li><li><a href="#java-4">Chapter 4: Access Modifiers</a></li><li><a href="#java-5">Chapter 5: Encapsulation</a></li><li><a href="#java-6">Chapter 6: Inheritance</a></li><li><a href="#java-7">Chapter 7: Polymorphism</a></li><li><a href="#java-8">Chapter 8: Abstraction</a></li><li><a href="#java-9">Chapter 9: Arrays, Strings, Scanner</a></li></ol><p>Study each chapter in order: Key Concept → Definition → Component Roles → How It Works → Worked Example → Practice Task.</p></div>
+    <article class="chapter" id="java-1" style="--c:#dc2626"><p class="chNo">CHAPTER 1 OF 9</p><h3>Classes and Objects</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A class is a blueprint, an object is the actual instance. new creates an object, and a dot accesses its data and methods.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A class is a blueprint; an object is an instance created with new.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>class</b></td><td>blueprint</td></tr><tr><td><b>new</b></td><td>create an object</td></tr><tr><td><b>object</b></td><td>actual instance</td></tr><tr><td><b>. dot</b></td><td>access</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Class is written</li><li>Object is created with new</li><li>Accessed using a dot</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting new causes a NullPointerException.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Student { String name; int marks; }
+Student s = new Student();
+s.name = &quot;Khalid&quot;; s.marks = 85;
+System.out.println(s.name + &quot; &quot; + s.marks);</pre><p><b>Line-by-line explanation:</b> s is an object; its data was set and printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create an object of a Car class.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">class Car{String brand; int speed;}
+Car c=new Car(); c.brand=&quot;Toyota&quot;; c.speed=120;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-2" style="--c:#dc2626"><p class="chNo">CHAPTER 2 OF 9</p><h3>Constructors</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A constructor runs as soon as an object is created; its name matches the class and it has no return type. It sets up the data.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A constructor initializes an object; it has the class name and no return type.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>constructor</b></td><td>setup</td></tr><tr><td><b>this</b></td><td>this object</td></tr><tr><td><b>overloading</b></td><td>multiple constructors</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>new is called</li><li>Constructor runs</li><li>Data is set</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Writing void in a constructor turns it into a method.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Student { String name; int marks;
+ Student(String n, int m){ name=n; marks=m; } }
+Student s = new Student(&quot;Khalid&quot;, 85);</pre><p><b>Line-by-line explanation:</b> name and marks were set as soon as the object was created.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a Book constructor with title and pages.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">class Book{String t; int p; Book(String t,int p){this.t=t; this.p=p;}}</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-3" style="--c:#dc2626"><p class="chNo">CHAPTER 3 OF 9</p><h3>Method Overloading</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>One name with different parameters — the computer selects the correct method by examining the parameters.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Method overloading: same name, different parameters in same class.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>same name</b></td><td>one name</td></tr><tr><td><b>parameters</b></td><td>the difference is here</td></tr><tr><td><b>return type</b></td><td>does not create a difference</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Examine the call parameters</li><li>Find the matching method</li><li>That method runs</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Changing only the return type is not overloading.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Calc { int add(int a,int b){return a+b;}
+ int add(int a,int b,int c){return a+b+c;} }
+System.out.println(new Calc().add(4,6));</pre><p><b>Line-by-line explanation:</b> The add method with 2 parameters ran and returned 10.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create 2 versions of multiply.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int mul(int a,int b){return a*b;} int mul(int a,int b,int c){return a*b*c;}</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-4" style="--c:#dc2626"><p class="chNo">CHAPTER 4 OF 9</p><h3>Access Modifiers</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>public is for everyone, private is only within the class, protected is for the family/package, and default is for the package.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Access modifiers control visibility: public, private, protected, default.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>public</b></td><td>everyone</td></tr><tr><td><b>private</b></td><td>class only</td></tr><tr><td><b>protected</b></td><td>family</td></tr><tr><td><b>default</b></td><td>package</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Access is checked</li><li>Use if allowed</li><li>Otherwise an error occurs</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using a private member directly from outside the class.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Account { private int balance = 1000;
+ public int getBalance(){ return balance; } }</pre><p><b>Line-by-line explanation:</b> balance is hidden and accessed through a getter.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Write a private age field and a public getter.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">private int age; public int getAge(){return age;}</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-5" style="--c:#dc2626"><p class="chNo">CHAPTER 5 OF 9</p><h3>Encapsulation</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>Keep data private and provide controlled access through getters/setters. A setter can reject an invalid value.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Encapsulation hides data with private fields and public getters/setters.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>private field</b></td><td>hidden data</td></tr><tr><td><b>getter</b></td><td>get a value</td></tr><tr><td><b>setter</b></td><td>set a value with validation</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Setter validates</li><li>Value is set</li><li>Getter returns it</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Making a field public breaks encapsulation.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Student { private int marks;
+ public void setMarks(int m){ if(m&gt;=0 &amp;&amp; m&lt;=100) marks=m; }
+ public int getMarks(){ return marks; } }</pre><p><b>Line-by-line explanation:</b> Marks outside 0-100 will not be set.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Add an age &gt; 0 check in a private age setter.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">public void setAge(int a){ if(a&gt;0) age=a; }</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-6" style="--c:#dc2626"><p class="chNo">CHAPTER 6 OF 9</p><h3>Inheritance</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A child class obtains the parent class&#x27;s members using extends. Code does not need to be rewritten; it is reused.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Inheritance: a subclass extends a superclass and reuses its members.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>extends</b></td><td>inherit from the parent</td></tr><tr><td><b>super</b></td><td>call the parent</td></tr><tr><td><b>parent</b></td><td>parent class</td></tr><tr><td><b>child</b></td><td>child class</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Parent is created</li><li>Child extends it</li><li>All members are inherited</li><li>Child adds its own features</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>In Java, one class cannot extend two parent classes.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Animal { void eat(){ System.out.println(&quot;Eating&quot;); } }
+class Dog extends Animal { void bark(){ System.out.println(&quot;Bark&quot;); } }
+Dog d = new Dog(); d.eat(); d.bark();</pre><p><b>Line-by-line explanation:</b> Dog inherited eat from the parent; bark is its own method.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create Car from Vehicle.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">class Vehicle{void start(){System.out.println(&quot;Start&quot;);}} class Car extends Vehicle{}</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-7" style="--c:#dc2626"><p class="chNo">CHAPTER 7 OF 9</p><h3>Polymorphism</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>One name, many forms. A parent reference holds a child object, and the child method runs (overriding).</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Polymorphism: one interface, many forms; overriding gives runtime behavior.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>overriding</b></td><td>rewrite in the child class</td></tr><tr><td><b>@Override</b></td><td>marker/annotation</td></tr><tr><td><b>parent ref</b></td><td>hold a child object</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Call is made</li><li>Object type is checked</li><li>Child method runs</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Confusing overloading with overriding.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>class Animal { void sound(){ System.out.println(&quot;Sound&quot;); } }
+class Dog extends Animal { @Override void sound(){ System.out.println(&quot;Bark&quot;); } }
+Animal a = new Dog(); a.sound();</pre><p><b>Line-by-line explanation:</b> Bark is printed — the object is a Dog.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Override area in Shape/Circle.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">class Shape{void area(){System.out.println(&quot;Area&quot;);}} class Circle extends Shape{@Override void area(){System.out.println(&quot;Circle area&quot;);}}</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-8" style="--c:#dc2626"><p class="chNo">CHAPTER 8 OF 9</p><h3>Abstraction</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An abstract class is an incomplete blueprint: some methods have only names, and the child completes them. An interface is a complete contract.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Abstraction hides implementation; abstract methods are completed by subclasses.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>abstract</b></td><td>incomplete</td></tr><tr><td><b>interface</b></td><td>contract</td></tr><tr><td><b>implements</b></td><td>fulfill the contract</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Blueprint is created</li><li>Child completes it</li><li>It is used</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Trying to create an object of an abstract class — it cannot be instantiated.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>abstract class Shape { abstract void draw(); }
+class Circle extends Shape { void draw(){ System.out.println(&quot;Circle&quot;); } }
+new Circle().draw();</pre><p><b>Line-by-line explanation:</b> Circle completed draw().</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Make Animal abstract and complete sound in Dog.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">abstract class Animal{abstract void sound();} class Dog extends Animal{void sound(){System.out.println(&quot;Bark&quot;);}}</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="java-9" style="--c:#dc2626"><p class="chNo">CHAPTER 9 OF 9</p><h3>Arrays, Strings, Scanner</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An array is a list indexed from 0. String methods include length/charAt. Scanner reads keyboard input.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Arrays store collections; Scanner reads input; String methods process text.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>Scanner</b></td><td>input</td></tr><tr><td><b>nextInt()</b></td><td>read a number</td></tr><tr><td><b>length()</b></td><td>size</td></tr><tr><td><b>charAt(i)</b></td><td>get a character</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Input is received</li><li>Stored in an array</li><li>Processed with a loop</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>charAt(length()) is out of range; length()-1 is the last index.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+String s = &quot;Khalid&quot;;
+System.out.println(s.length() + &quot; &quot; + s.charAt(0));</pre><p><b>Line-by-line explanation:</b> A number is input, length is 6, and the first letter is K.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Sum 5 numbers in an array.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">int[] a={1,2,3,4,5}; int s=0; for(int x:a) s+=x; System.out.println(s);</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article></section><section class="bookPage" id="book-html" style="--c:#ea580c"><button class="back" onclick="go('library')">← Back to Library</button>
+    <div class="bookHero"><div class="bookIcon big">🌐</div><div><p class="shelf">COMPLETE BOOK · 9 CHAPTERS</p><h2>HTML</h2><p>The structure of a website — from tags to forms and semantic layout.</p></div></div>
+    <div class="tocBox"><h3>📚 Table of Contents</h3><ol><li><a href="#html-1">Chapter 1: What Is HTML — Page Structure</a></li><li><a href="#html-2">Chapter 2: Headings, Paragraphs and Text</a></li><li><a href="#html-3">Chapter 3: Links and Images</a></li><li><a href="#html-4">Chapter 4: Lists — Ul, Ol, Li</a></li><li><a href="#html-5">Chapter 5: Tables</a></li><li><a href="#html-6">Chapter 6: Forms and Input</a></li><li><a href="#html-7">Chapter 7: Div, Span and Semantic Tags</a></li><li><a href="#html-8">Chapter 8: Attributes — Class, Id, Style</a></li><li><a href="#html-9">Chapter 9: HTML + CSS + JS — A Complete Website</a></li></ol><p>Study each chapter in order: Key Concept → Definition → Component Roles → How It Works → Worked Example → Practice Task.</p></div>
+    <article class="chapter" id="html-1" style="--c:#ea580c"><p class="chNo">CHAPTER 1 OF 9</p><h3>What Is HTML — Page Structure</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>HTML is the skeleton of a website. The browser reads tags to build the page. Every page starts with &lt;!DOCTYPE html&gt;, information goes in the head, and everything visible goes in the body.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>HTML (HyperText Markup Language) structures web page content using elements/tags.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;!DOCTYPE html&gt;</b></td><td>tells the browser this is HTML5</td></tr><tr><td><b>&lt;head&gt;</b></td><td>title/information, not shown on screen</td></tr><tr><td><b>&lt;body&gt;</b></td><td>what is shown on screen</td></tr><tr><td><b>&lt;title&gt;</b></td><td>name shown on the tab</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The browser reads the file</li><li>understands the structure from the tags</li><li>displays the body on screen</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Writing text outside the body or forgetting a closing tag.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;My Site&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Hello Khalid&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</pre><p><b>Line-by-line explanation:</b> DOCTYPE first, title in the head, and the h1 heading shown in the body.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a page with your name as a heading and one paragraph.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;body&gt;&lt;h1&gt;Khalid Hussain&lt;/h1&gt;&lt;p&gt;BS Software Engineering student.&lt;/p&gt;&lt;/body&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-2" style="--c:#ea580c"><p class="chNo">CHAPTER 2 OF 9</p><h3>Headings, Paragraphs and Text</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>h1 is the largest heading and h6 is the smallest. p is a paragraph. strong makes important text bold, and em makes it italic. br breaks a line, and hr draws a horizontal line.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>h1-h6 are headings, p is a paragraph, strong/em emphasize text.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;h1&gt;..&lt;/h1&gt;</b></td><td>large heading</td></tr><tr><td><b>&lt;p&gt;</b></td><td>paragraph</td></tr><tr><td><b>&lt;strong&gt;</b></td><td>bold, important text</td></tr><tr><td><b>&lt;br&gt;</b></td><td>new line</td></tr><tr><td><b>&lt;hr&gt;</b></td><td>horizontal line</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The tag opens</li><li>the text goes inside</li><li>the tag closes and the browser applies styling</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using h1 for every line — one h1 per page is best.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;h1&gt;Portfolio&lt;/h1&gt;
+&lt;h2&gt;About Me&lt;/h2&gt;
+&lt;p&gt;I am &lt;strong&gt;Khalid&lt;/strong&gt;, from &lt;em&gt;Larkano&lt;/em&gt;.&lt;/p&gt;</pre><p><b>Line-by-line explanation:</b> h1 is the title, h2 is a section heading, and strong/em highlight text in the paragraph.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Write an h1, an h2 and two paragraphs about yourself.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;h1&gt;Khalid Hussain&lt;/h1&gt;&lt;h2&gt;Student&lt;/h2&gt;&lt;p&gt;University of Larkano.&lt;/p&gt;&lt;p&gt;I am learning Swift, C++ and Python.&lt;/p&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-3" style="--c:#ea580c"><p class="chNo">CHAPTER 3 OF 9</p><h3>Links and Images</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>The a tag creates a link, with the address in href. The img tag adds an image, with the path in src and a description in alt, which is shown if the image does not load.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>&lt;a href&gt; creates a hyperlink; &lt;img src alt&gt; embeds an image.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;a href=&quot;...&quot;&gt;</b></td><td>link, where it leads</td></tr><tr><td><b>target=&quot;_blank&quot;</b></td><td>open in a new tab</td></tr><tr><td><b>&lt;img src&gt;</b></td><td>image path</td></tr><tr><td><b>alt</b></td><td>image description</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The user clicks the link</li><li>the browser goes to the href address</li><li>the image loads from src</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using an incorrect path in href/src or forgetting the alt text.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;a href=&quot;https://github.com/khalidh25&quot; target=&quot;_blank&quot;&gt;My GitHub&lt;/a&gt;
+&lt;img src=&quot;photo.jpg&quot; alt=&quot;Photo of Khalid&quot; width=&quot;200&quot;&gt;</pre><p><b>Line-by-line explanation:</b> The link opens GitHub in a new tab, and the img tag displays the photo.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create two links, one to your portfolio and one to GitHub.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;a href=&quot;https://khalidh25.github.io/khalid-portfolio/&quot;&gt;Portfolio&lt;/a&gt; &lt;a href=&quot;https://github.com/khalidh25&quot;&gt;GitHub&lt;/a&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-4" style="--c:#ea580c"><p class="chNo">CHAPTER 4 OF 9</p><h3>Lists — Ul, Ol, Li</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>ul is a bulleted list, ol is a numbered list, and li is each item. Menus, steps and feature lists are all built with lists.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>ul = unordered (bullet) list, ol = ordered (numbered) list, li = list item.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;ul&gt;</b></td><td>bulleted list</td></tr><tr><td><b>&lt;ol&gt;</b></td><td>numbered list</td></tr><tr><td><b>&lt;li&gt;</b></td><td>one item</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The list opens</li><li>each li is one line</li><li>the browser adds bullets or numbers</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Writing li outside a ul or ol.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;h3&gt;My Languages&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;Swift&lt;/li&gt;&lt;li&gt;C++&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;Study&lt;/li&gt;&lt;li&gt;Practice&lt;/li&gt;&lt;/ol&gt;</pre><p><b>Line-by-line explanation:</b> The ul shows languages with bullets, and the ol shows steps with numbers.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a ul list of your four subjects.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;ul&gt;&lt;li&gt;Swift&lt;/li&gt;&lt;li&gt;C++&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;&lt;li&gt;Java&lt;/li&gt;&lt;/ul&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-5" style="--c:#ea580c"><p class="chNo">CHAPTER 5 OF 9</p><h3>Tables</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A table displays data in rows and columns. tr is a row, th is a header cell, and td is a data cell. Mark sheets and timetables are built with tables.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>A table uses tr for rows, th for header cells and td for data cells.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;table&gt;</b></td><td>start of the table</td></tr><tr><td><b>&lt;tr&gt;</b></td><td>one row</td></tr><tr><td><b>&lt;th&gt;</b></td><td>header cell</td></tr><tr><td><b>&lt;td&gt;</b></td><td>data cell</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>A row is created</li><li>the cells are filled</li><li>the browser displays the grid</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Not closing td/tr tags, which shifts the columns out of place.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;table border=&quot;1&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OOP&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Python&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre><p><b>Line-by-line explanation:</b> The first row contains the headings, followed by one row for each subject.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a marks table for three subjects.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Swift&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Java&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-6" style="--c:#ea580c"><p class="chNo">CHAPTER 6 OF 9</p><h3>Forms and Input</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A form collects data from the user through text, email, password and number inputs. A label states what to enter, and a button submits the form.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Forms collect user input using input, label, select, textarea and button.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;form&gt;</b></td><td>start of the form</td></tr><tr><td><b>&lt;label&gt;</b></td><td>field name</td></tr><tr><td><b>&lt;input type&gt;</b></td><td>text/email/password/number</td></tr><tr><td><b>&lt;button&gt;</b></td><td>submit the form</td></tr><tr><td><b>placeholder</b></td><td>hint text inside the field</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The user fills in the form</li><li>clicks the button</li><li>the data is sent to the server or JavaScript</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using type=text instead of type=email, so the email is not validated.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;form&gt;
+&lt;label&gt;Name:&lt;/label&gt; &lt;input type=&quot;text&quot; placeholder=&quot;Your name&quot;&gt;
+&lt;label&gt;Email:&lt;/label&gt; &lt;input type=&quot;email&quot;&gt;
+&lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre><p><b>Line-by-line explanation:</b> Name and email fields, with a button to submit the form.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a login form with email and password fields.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;form&gt;&lt;label&gt;Email&lt;/label&gt;&lt;input type=&quot;email&quot;&gt;&lt;label&gt;Password&lt;/label&gt;&lt;input type=&quot;password&quot;&gt;&lt;button&gt;Login&lt;/button&gt;&lt;/form&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-7" style="--c:#ea580c"><p class="chNo">CHAPTER 7 OF 9</p><h3>Div, Span and Semantic Tags</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A div is a large block container, and a span is a small inline section. Semantic tags carry meaning — header, nav, main, section, article and footer — so Google and screen readers can understand the page.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>div/span group content; semantic tags (header, nav, main, section, footer) give meaning.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>&lt;div&gt;</b></td><td>large block container</td></tr><tr><td><b>&lt;span&gt;</b></td><td>small inline section</td></tr><tr><td><b>&lt;header&gt;/&lt;footer&gt;</b></td><td>top/bottom section</td></tr><tr><td><b>&lt;nav&gt;</b></td><td>menu links</td></tr><tr><td><b>&lt;main&gt;/&lt;section&gt;</b></td><td>main content/section</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The page is divided into sections</li><li>the purpose of each section is clear</li><li>styling with CSS becomes easier</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Putting everything in div elements — semantic tags are more professional.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;header&gt;&lt;h1&gt;AI Study Helper&lt;/h1&gt;&lt;/header&gt;
+&lt;nav&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;Books&lt;/a&gt;&lt;/nav&gt;
+&lt;main&gt;&lt;section&gt;&lt;h2&gt;Swift Book&lt;/h2&gt;&lt;p&gt;Chapters...&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;
+&lt;footer&gt;Made by Khalid&lt;/footer&gt;</pre><p><b>Line-by-line explanation:</b> Header for the title, nav for the menu, main for the content, and footer at the end.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a header, nav, main and footer layout for your website.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;header&gt;&lt;h1&gt;Portfolio&lt;/h1&gt;&lt;/header&gt;&lt;nav&gt;Home Projects&lt;/nav&gt;&lt;main&gt;&lt;section&gt;About&lt;/section&gt;&lt;/main&gt;&lt;footer&gt;Khalid Hussain&lt;/footer&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-8" style="--c:#ea580c"><p class="chNo">CHAPTER 8 OF 9</p><h3>Attributes — Class, Id, Style</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An attribute adds extra information to a tag. A class names a group of elements for CSS or JavaScript, an id is the unique name of a single element, and style applies design directly.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Attributes add information: class groups elements, id is unique, style adds inline CSS.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>class</b></td><td>group name, can be applied to many elements</td></tr><tr><td><b>id</b></td><td>unique name, for one element only</td></tr><tr><td><b>style</b></td><td>inline design</td></tr><tr><td><b>title</b></td><td>hint shown on hover</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>An attribute is added to a tag</li><li>CSS or JavaScript finds the element</li><li>design or behaviour is applied</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Applying one id to two elements — an id must be unique.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;p class=&quot;note&quot;&gt;This is a note&lt;/p&gt;
+&lt;p id=&quot;special&quot;&gt;This is special&lt;/p&gt;
+&lt;h1 style=&quot;color:blue&quot;&gt;Blue Heading&lt;/h1&gt;</pre><p><b>Line-by-line explanation:</b> The class groups the note, the id uniquely identifies the special paragraph, and the style makes the heading blue.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Give two paragraphs the class card and one heading the id title.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;h1 id=&quot;title&quot;&gt;Hello&lt;/h1&gt;&lt;p class=&quot;card&quot;&gt;One&lt;/p&gt;&lt;p class=&quot;card&quot;&gt;Two&lt;/p&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="html-9" style="--c:#ea580c"><p class="chNo">CHAPTER 9 OF 9</p><h3>HTML + CSS + JS — A Complete Website</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>HTML provides the structure, CSS provides the design (colour, size and layout), and JavaScript provides the functionality (clicks and calculations). Together, they create a professional website, like your portfolio.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>HTML = structure, CSS = presentation, JavaScript = behavior/interactivity.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>HTML</b></td><td>structure</td></tr><tr><td><b>CSS &lt;style&gt;</b></td><td>design</td></tr><tr><td><b>JS &lt;script&gt;</b></td><td>functionality/clicks</td></tr><tr><td><b>button onclick</b></td><td>run JavaScript on click</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>HTML builds the page</li><li>CSS styles it</li><li>JavaScript responds to clicks</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Placing CSS or JavaScript in the wrong location — style belongs in the head, and script is best at the end of the body.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;style&gt;h1{color:#2563eb} button{background:#0f766e;color:#fff}&lt;/style&gt;
+&lt;h1&gt;Counter&lt;/h1&gt;&lt;p id=&quot;n&quot;&gt;0&lt;/p&gt;
+&lt;button onclick=&quot;document.getElementById(&#x27;n&#x27;).textContent++&quot;&gt;+1&lt;/button&gt;</pre><p><b>Line-by-line explanation:</b> CSS applies the colours, and JavaScript increases the number when the button is clicked.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a small page with a heading, a paragraph and a clickable button.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;Welcome&lt;/p&gt;&lt;button onclick=&quot;alert(&#x27;Hello!&#x27;)&quot;&gt;Click&lt;/button&gt;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article></section><section class="bookPage" id="book-javascript" style="--c:#ca8a04"><button class="back" onclick="go('library')">← Back to Library</button>
+    <div class="bookHero"><div class="bookIcon big">✨</div><div><p class="shelf">COMPLETE BOOK · 9 CHAPTERS</p><h2>JavaScript</h2><p>The language that brings websites to life — clicks, the DOM, events and more.</p></div></div>
+    <div class="tocBox"><h3>📚 Table of Contents</h3><ol><li><a href="#javascript-1">Chapter 1: What Is JS — Console and Variables</a></li><li><a href="#javascript-2">Chapter 2: Data Types and Operators</a></li><li><a href="#javascript-3">Chapter 3: If / Else and Ternary</a></li><li><a href="#javascript-4">Chapter 4: Loops — For, While, For-Of</a></li><li><a href="#javascript-5">Chapter 5: Functions and Arrow Functions</a></li><li><a href="#javascript-6">Chapter 6: Arrays and Array Methods</a></li><li><a href="#javascript-7">Chapter 7: Objects</a></li><li><a href="#javascript-8">Chapter 8: DOM — Changing the Page</a></li><li><a href="#javascript-9">Chapter 9: Events — Responding to Clicks</a></li></ol><p>Study each chapter in order: Key Concept → Definition → Component Roles → How It Works → Worked Example → Practice Task.</p></div>
+    <article class="chapter" id="javascript-1" style="--c:#ca8a04"><p class="chNo">CHAPTER 1 OF 9</p><h3>What Is JS — Console and Variables</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>JavaScript makes a website interactive. console.log prints output for checking your work. let declares a variable whose value can change, const declares a fixed value, and var is the older approach.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>JavaScript adds interactivity; let/const declare variables, console.log prints to console.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>let</b></td><td>value that can change</td></tr><tr><td><b>const</b></td><td>fixed value</td></tr><tr><td><b>console.log</b></td><td>display in the console</td></tr><tr><td><b>alert</b></td><td>show a popup</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The browser reads the JavaScript</li><li>runs it line by line</li><li>the result appears on screen or in the console</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Changing the value of a const, which causes an error.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let name = &quot;Khalid&quot;;
+const city = &quot;Larkano&quot;;
+console.log(name, city);</pre><p><b>Line-by-line explanation:</b> name and city are variables, and both are printed to the console.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Display your name using let and your age using const in the console.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let name=&quot;Khalid&quot;; const age=20; console.log(name, age);</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-2" style="--c:#ca8a04"><p class="chNo">CHAPTER 2 OF 9</p><h3>Data Types and Operators</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>Types include number, string for text, boolean for true/false, null for an empty value, and undefined when no value has been assigned. Use + - * / % for calculations, and === to check equality including type.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>JS types: number, string, boolean, null, undefined. === checks value and type.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>typeof</b></td><td>show the type</td></tr><tr><td><b>===</b></td><td>equal in value and type?</td></tr><tr><td><b>%</b></td><td>remainder</td></tr><tr><td><b>+ with text</b></td><td>join text</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>Values are created</li><li>the operator performs its task</li><li>a result is produced</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Confusing == with ===, and &#x27;5&#x27; + 5 becoming the text &#x27;55&#x27;.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let a = 17, b = 5;
+console.log(a + b, a % b, a === b);
+console.log(&quot;Age: &quot; + 20);</pre><p><b>Line-by-line explanation:</b> 22, 2 and false are printed, followed by the joined text Age: 20.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print the sum and remainder of 10 and 3 to the console.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">console.log(10+3, 10%3);</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-3" style="--c:#ca8a04"><p class="chNo">CHAPTER 3 OF 9</p><h3>If / Else and Ternary</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>If a condition is true, the if block runs; otherwise, the else block runs. The ternary operator is a shorter form of if: condition ? true result : false result.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>if-else and ternary (? :) make decisions based on conditions.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>if</b></td><td>check a condition</td></tr><tr><td><b>else if</b></td><td>check another condition</td></tr><tr><td><b>? :</b></td><td>short decision</td></tr><tr><td><b>&amp;&amp; ||</b></td><td>and / or</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The condition is checked</li><li>the matching block runs</li><li>the remaining blocks are skipped</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Writing = in a condition instead of ===.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let marks = 72;
+if (marks &gt;= 80) console.log(&quot;A&quot;);
+else if (marks &gt;= 50) console.log(&quot;Pass&quot;);
+else console.log(&quot;Fail&quot;);
+console.log(marks &gt;= 50 ? &quot;Pass&quot; : &quot;Fail&quot;);</pre><p><b>Line-by-line explanation:</b> 72 falls in the Pass block, and the ternary also returns Pass.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Use a ternary to display Adult for age 18 or above, otherwise Minor.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let age=20; console.log(age&gt;=18?&quot;Adult&quot;:&quot;Minor&quot;);</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-4" style="--c:#ca8a04"><p class="chNo">CHAPTER 4 OF 9</p><h3>Loops — For, While, For-Of</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A loop repeats a task. Use for with a counter, while until a condition becomes false, and for-of for each item in a list.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Loops repeat code: for, while, and for-of over arrays.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>for(let i=0;...)</b></td><td>counter loop</td></tr><tr><td><b>while</b></td><td>condition loop</td></tr><tr><td><b>for-of</b></td><td>items in a list</td></tr><tr><td><b>break/continue</b></td><td>stop/skip</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The counter starts</li><li>the task runs</li><li>the counter updates</li><li>the condition is checked and the loop repeats</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting i++ in a while loop, causing an infinite loop that freezes the page.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>for (let i = 1; i &lt;= 5; i++) console.log(i);
+for (let s of [&quot;Swift&quot;,&quot;Python&quot;]) console.log(s);</pre><p><b>Line-by-line explanation:</b> 1 to 5 are printed, followed by both subjects.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Print the even numbers from 1 to 10.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">for(let i=2;i&lt;=10;i+=2) console.log(i);</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-5" style="--c:#ca8a04"><p class="chNo">CHAPTER 5 OF 9</p><h3>Functions and Arrow Functions</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>A function is like a machine: parameters are the input, and return provides the output. An arrow function is a shorter form written with =&gt;.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Functions are reusable blocks; arrow functions use =&gt; syntax.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>function</b></td><td>create a reusable block</td></tr><tr><td><b>return</b></td><td>send back the output</td></tr><tr><td><b>=&gt;</b></td><td>arrow function</td></tr><tr><td><b>parameter</b></td><td>input</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The function is called</li><li>the input is passed in</li><li>the task runs and the result is returned</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Forgetting return, which results in undefined.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>function add(a, b) { return a + b; }
+const square = n =&gt; n * n;
+console.log(add(4, 6), square(5));</pre><p><b>Line-by-line explanation:</b> add prints 10 and square prints 25.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create a multiply arrow function.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">const mul=(a,b)=&gt;a*b; console.log(mul(3,4));</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-6" style="--c:#ca8a04"><p class="chNo">CHAPTER 6 OF 9</p><h3>Arrays and Array Methods</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An array is a list indexed from 0. push adds an item, pop removes one, map transforms each item, filter selects items, and length gives the size.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Arrays store lists; push/pop/map/filter/length are key methods.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>push</b></td><td>add to the end</td></tr><tr><td><b>pop</b></td><td>remove from the end</td></tr><tr><td><b>map</b></td><td>transform each item into a new list</td></tr><tr><td><b>filter</b></td><td>keep items that meet a condition</td></tr><tr><td><b>length</b></td><td>size</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The list is created</li><li>the method performs its task</li><li>a new list or result is produced</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Assuming indexing starts at 1 — the first item is at index 0.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let marks = [85, 72, 90];
+marks.push(66);
+console.log(marks.length, marks.filter(m =&gt; m &gt;= 80));</pre><p><b>Line-by-line explanation:</b> The length is 4, and filter returns [85, 90], the higher passing marks.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Use map to create a list of squares from a list of numbers.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">console.log([1,2,3].map(n=&gt;n*n));</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-7" style="--c:#ca8a04"><p class="chNo">CHAPTER 7 OF 9</p><h3>Objects</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An object stores all the information about one thing in one place as key:value pairs. Values are accessed with a dot, as in student.name.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>An object stores key-value pairs; access values with dot notation.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>{ }</b></td><td>object</td></tr><tr><td><b>key: value</b></td><td>pair</td></tr><tr><td><b>. dot</b></td><td>access a value</td></tr><tr><td><b>method</b></td><td>function inside an object</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The object is created</li><li>values are accessed with a dot</li><li>methods perform their tasks</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using = instead of a colon : between a key and its value.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>let student = { name: &quot;Khalid&quot;, city: &quot;Larkano&quot;, marks: 85 };
+console.log(student.name, student.marks);</pre><p><b>Line-by-line explanation:</b> Khalid and 85 are printed.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Create an object for your book with title and pages.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">let book={title:&quot;JavaScript&quot;,pages:200}; console.log(book.title, book.pages);</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-8" style="--c:#ca8a04"><p class="chNo">CHAPTER 8 OF 9</p><h3>DOM — Changing the Page</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>The DOM is a map of the page. Use getElementById or querySelector to find an element, textContent to change its text, and style to change its design.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>The DOM lets JS find elements (querySelector) and change text/style.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>document</b></td><td>the whole page</td></tr><tr><td><b>querySelector</b></td><td>find an element</td></tr><tr><td><b>textContent</b></td><td>change the text</td></tr><tr><td><b>style.color</b></td><td>change the colour</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The element is found</li><li>its text or style is changed</li><li>the screen updates</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Using an incorrect id, so the element is not found and an error occurs.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;h1 id=&quot;title&quot;&gt;Hello&lt;/h1&gt;
+&lt;script&gt;
+document.getElementById(&quot;title&quot;).textContent = &quot;Hello Khalid&quot;;
+document.getElementById(&quot;title&quot;).style.color = &quot;blue&quot;;
+&lt;/script&gt;</pre><p><b>Line-by-line explanation:</b> JavaScript changes the heading text and colour.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Use JavaScript to change the text of a paragraph.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">document.querySelector(&quot;p&quot;).textContent=&quot;New text&quot;;</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article><article class="chapter" id="javascript-9" style="--c:#ca8a04"><p class="chNo">CHAPTER 9 OF 9</p><h3>Events — Responding to Clicks</h3>
+        <div class="grid2"><section class="box concept"><h4>🧠 Key Concept</h4><p>An event means the user has done something, such as clicking, typing or submitting. addEventListener listens for the event and runs a function. Counters and form validation all use events.</p></section>
+        <section class="box definition"><h4>📝 Definition</h4><p>Events (click, input, submit) are handled with addEventListener.</p></section></div>
+        <section class="box"><h4>🔧 Component Roles</h4><table><tr><td><b>addEventListener</b></td><td>listen for an event</td></tr><tr><td><b>click</b></td><td>button press</td></tr><tr><td><b>input</b></td><td>typing</td></tr><tr><td><b>event</b></td><td>information about what happened</td></tr></table></section>
+        <div class="grid2"><section class="box"><h4>⚙️ How It Works — Step by Step</h4><ol><li>The user clicks</li><li>the listener detects it</li><li>the function runs</li><li>the page updates</li></ol></section>
+        <section class="box warn"><h4>⚠️ Common Mistake</h4><p>Calling the function immediately with () inside the listener.</p></section></div>
+        <section class="box"><h4>💡 Worked Example</h4><pre>&lt;button id=&quot;btn&quot;&gt;Count: 0&lt;/button&gt;
+&lt;script&gt;
+let n = 0;
+document.getElementById(&quot;btn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+  n++; document.getElementById(&quot;btn&quot;).textContent = &quot;Count: &quot; + n;
+});
+&lt;/script&gt;</pre><p><b>Line-by-line explanation:</b> Each click increases n and updates the button text.</p></section>
+        <section class="box task"><h4>✍️ Practice Task</h4><p>Show an alert saying Hello when a button is clicked.</p>
+        <textarea placeholder="Write your code / answer here..."></textarea>
+        <button class="ansBtn" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <pre class="answer">document.querySelector(&quot;button&quot;).addEventListener(&quot;click&quot;,()=&gt;alert(&quot;Hello!&quot;));</pre>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Read and understood</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Solved the task myself</label>
+        <label><input type="checkbox" class="tick" onchange="prog()"> Can write it without looking</label></section></article></section></main>
+<footer>Made by Khalid Hussain · University of Larkano · AI Study Helper — Study Library</footer></div>
 <script>
-function openBook(id){document.getElementById('home').style.display='none';document.querySelectorAll('.book').forEach(b=>b.style.display='none');document.getElementById('book-'+id).style.display='block';window.scrollTo(0,0)}
-function showHome(){document.querySelectorAll('.book').forEach(b=>b.style.display='none');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
-function plan(){let s=document.getElementById('ps').value,h=+document.getElementById('ph').value,out='<h3>'+s+' — '+h+' hour plan</h3>';for(let i=1;i<=h;i++)out+='<p><b>Hour '+i+':</b> '+(i==1?'Basic parho + example samjho':i==h?'Task khud likho + revision':'Example solve + task practice')+'</p>';document.getElementById('planout').innerHTML=out}
-const cards=[["OOP me class kya hai?","Blueprint — object us se banta hai"],["AND gate output 1 kab?","Jab dono inputs 1 hon"],["Python list kya hai?","Many items ek variable me"],["d/dx x^2 = ?","2x"],["Swift me let vs var?","let fixed, var change hota hai"],["C++ cout kya karta hai?","Screen par print karta hai"],["XOR output 1 kab?","Jab inputs opposite hon"],["Encapsulation kya hai?","Data private + getter/setter"],["∫ x dx = ?","x^2/2 + C"],["Inheritance kya hai?","Child class parent se properties leti hai"],["Half adder Sum = ?","XOR gate"],["Paragraph ke 3 hisse?","Topic sentence, points, conclusion"]];
-let i=0,show=false;function draw(){document.getElementById('fc').textContent=show?cards[i][1]:cards[i][0];document.getElementById('cnt').textContent=(i+1)+' / '+cards.length}function flip(){show=!show;draw()}function next(){i=(i+1)%cards.length;show=false;draw()}draw();
+function go(id){document.getElementById('page-library').style.display=id==='library'?'block':'none';
+document.querySelectorAll('.bookPage').forEach(p=>p.classList.toggle('active',p.id==='book-'+id));window.scrollTo(0,0)}
+function prog(){let t=document.querySelectorAll('.tick'),d=[...t].filter(x=>x.checked).length;
+document.getElementById('barFill').style.width=(d/t.length*100)+'%';
+document.getElementById('progText').textContent=d+' / '+t.length+' ticks'}
+function plan(){let s=document.getElementById('pSub').value,h=+document.getElementById('pHrs').value,out='';
+for(let i=1;i<=h;i++)out+='<p><b>Hour '+i+':</b> '+s+' — Study the Key Concept of one chapter and Worked Example, complete the Practice Task yourself, then revise for 10 minutes.</p>';
+document.getElementById('planOut').innerHTML=out}
+let cards=[["What is a variable?","A container that stores a value"],["What is a function?","A reusable machine: input, work, output"],["What is a class?","A blueprint; an object is the actual instance"],["What is encapsulation?","Private data with getters and setters"],["What is inheritance?","A child class extends and reuses a parent class"],["Which HTML tag creates a link?","<a href=...>"],["What is the alt attribute on an img?","A description of the image"],["What is const in JavaScript?","A fixed value that cannot change"],["What is the DOM?","A map of the page that JavaScript can modify"],["What does addEventListener do?","It listens for events such as clicks"],["What are semantic tags?","Meaningful tags: header, nav, main, footer"],["What is an Optional in Swift?","A value that may be present or nil; unwrap it safely"]],ci=0,front=true;
+function showCard(){document.getElementById('flashCard').textContent=front?cards[ci][0]:cards[ci][1];
+document.getElementById('flashCount').textContent=(ci+1)+' / '+cards.length}
+function flip(){front=!front;showCard()}function nextCard(){ci=(ci+1)%cards.length;front=true;showCard()}showCard();
+// ===== Reading / Practice Tracking (localStorage) =====
+const BOOKS=[['swift','🍎 Swift'],['cpp','⚙️ C++'],['python','🐍 Python'],['java','☕ Java / OOP'],['html','🌐 HTML'],['javascript','✨ JavaScript']];
+const KEY='aiStudyHelperTrackingV1';
+let T;try{T=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){T={}}
+T.ticks=T.ticks||{};T.reads=T.reads||{};T.practice=T.practice||{};T.last=T.last||{};T.opens=T.opens||{};
+const sessionRead=new Set(),sessionPractice=new Set();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
+function bookOf(ch){return ch.id.replace(/-\d+$/,'')}
+function chTitle(ch){let h=ch.querySelector('h3');return h?h.textContent:ch.id}
+function bookStats(b){let chs=[...document.querySelectorAll('.chapter')].filter(c=>bookOf(c)===b);
+ let reads=chs.reduce((a,c)=>a+(T.reads[c.id]||0),0),practice=chs.reduce((a,c)=>a+(T.practice[c.id]||0),0);
+ let ticks=chs.reduce((a,c)=>a+((T.ticks[c.id]||[]).filter(Boolean).length),0);
+ let readCh=chs.filter(c=>(T.reads[c.id]||0)>0).length,pracCh=chs.filter(c=>(T.practice[c.id]||0)>0).length;
+ return{reads,practice,ticks,total:chs.length*3,readCh,pracCh,chapters:chs.length,score:reads+practice*2+ticks}}
+function renderTracking(){
+ document.querySelectorAll('.bookCard').forEach((card,i)=>{let b=BOOKS[i][0],st=bookStats(b);
+  let el=card.querySelector('.bookStats');if(!el){el=document.createElement('div');el.className='bookStats';card.querySelector('.openBtn').before(el)}
+  el.innerHTML=`📖 Read: ${st.readCh}/${st.chapters} chapters (${st.reads} reads) · ✍️ Practice: ${st.pracCh}/${st.chapters} (${st.practice} sessions)<br>✅ Progress: ${st.ticks}/${st.total} ticks (${Math.round(st.ticks/st.total*100)}%)`});
+ document.querySelectorAll('.chapter').forEach(ch=>{let el=ch.querySelector('.chStats');
+  if(!el){el=document.createElement('div');el.className='chStats';ch.querySelector('h3').after(el)}
+  el.textContent=`📖 Read ${T.reads[ch.id]||0} times · ✍️ Practised ${T.practice[ch.id]||0} times`});
+ let ranked=BOOKS.map(([b,n])=>({b,n,...bookStats(b)})).sort((a,b)=>b.score-a.score);
+ let max=Math.max(1,...ranked.map(r=>r.score));
+ document.getElementById('rankList').innerHTML=ranked.map((r,i)=>`<div class="rankRow"><b>${i+1}. ${r.n}</b><div class="rankBar"><i style="width:${r.score/max*100}%"></i></div><span>📖 ${r.reads} · ✍️ ${r.practice} · ✅ ${r.ticks}/${r.total}</span></div>`).join('');
+ let totR=ranked.reduce((a,r)=>a+r.reads,0),totP=ranked.reduce((a,r)=>a+r.practice,0),totT=ranked.reduce((a,r)=>a+r.ticks,0);
+ let mostRead=[...ranked].sort((a,b)=>b.reads-a.reads)[0],mostPrac=[...ranked].sort((a,b)=>b.practice-a.practice)[0];
+ document.getElementById('dashCards').innerHTML=
+  `<div class="dashCard"><small>MOST READ BOOK</small><b>${totR?mostRead.n:'None yet'}</b><span>Read ${mostRead.reads} times</span></div>`+
+  `<div class="dashCard"><small>MOST PRACTISED BOOK</small><b>${totP?mostPrac.n:'None yet'}</b><span>Practised ${mostPrac.practice} times</span></div>`+
+  `<div class="dashCard"><small>TOTAL READING</small><b>${totR}</b><span>chapter reads</span></div>`+
+  `<div class="dashCard"><small>TOTAL PRACTICE</small><b>${totP}</b><span>task practices · ✅ ${totT}/162 ticks</span></div>`;
+ let tops=[...document.querySelectorAll('.chapter')].map(c=>({t:chTitle(c),b:(BOOKS.find(x=>x[0]===bookOf(c))||[])[1],r:T.reads[c.id]||0,p:T.practice[c.id]||0}))
+  .filter(x=>x.r||x.p).sort((a,b)=>(b.r+b.p*2)-(a.r+a.p*2)).slice(0,5);
+ document.getElementById('topChapters').innerHTML=tops.length?tops.map((x,i)=>`<p><b>${i+1}. ${x.b} — ${x.t}</b> · 📖 ${x.r} reads · ✍️ ${x.p} practice sessions</p>`).join(''):'<p>No chapters read yet. Open a book and study Chapter 1 — your report will appear here.</p>';
+ let t=document.querySelectorAll('.tick'),d=[...t].filter(x=>x.checked).length;
+ document.getElementById('barFill').style.width=(d/t.length*100)+'%';
+ document.getElementById('progText').textContent=d+' / '+t.length+' ticks · 📖 '+totR+' reads · ✍️ '+totP+' practice';
+}
+// restore ticks + practice text
+document.querySelectorAll('.chapter').forEach(ch=>{
+ ch.querySelectorAll('.tick').forEach((box,i)=>{box.checked=!!(T.ticks[ch.id]||[])[i];
+  box.addEventListener('change',()=>{T.ticks[ch.id]=[...ch.querySelectorAll('.tick')].map(x=>x.checked);T.last[ch.id]=Date.now();save();renderTracking()})});
+ let ta=ch.querySelector('textarea');if(ta){ta.value=(T.text||{})[ch.id]||'';
+  ta.addEventListener('input',()=>{T.text=T.text||{};T.text[ch.id]=ta.value;save();
+   if(ta.value.trim().length>=10&&!sessionPractice.has(ch.id)){sessionPractice.add(ch.id);T.practice[ch.id]=(T.practice[ch.id]||0)+1;T.last[ch.id]=Date.now();save();renderTracking()}})}
+});
+// read tracking: count one read when a chapter appears on screen (per session)
+let obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!sessionRead.has(e.target.id)){
+ sessionRead.add(e.target.id);T.reads[e.target.id]=(T.reads[e.target.id]||0)+1;T.last[e.target.id]=Date.now();save();renderTracking()}})},{threshold:.25});
+document.querySelectorAll('.chapter').forEach(c=>obs.observe(c));
+// book open tracking
+let _go=go;go=function(id){if(id!=='library'){T.opens[id]=(T.opens[id]||0)+1;save()}_go(id);renderTracking()};
+function resetTracking(){if(confirm('Reset all tracking? Ticks, reads and practice counts will return to zero.')){localStorage.removeItem(KEY);location.reload()}}
+renderTracking();
 </script></body></html>
