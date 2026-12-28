@@ -1,22 +1,325 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Study Helper | Khalid Hussain</title><style>
-*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Segoe UI,Arial,sans-serif;background:#fff;color:#17263a;line-height:1.65}nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 5vw;background:rgba(255,255,255,.97);border-bottom:1px solid #dbe5f0;z-index:5}nav b{color:#0f6fb5}nav a{color:#5b6b7f;text-decoration:none;margin-left:14px}header{text-align:center;padding:130px 6vw 60px;background:#f4f7fb}h1{font-size:clamp(36px,7vw,64px);color:#0f6fb5}h2{font-size:32px;color:#0f6fb5;margin-bottom:16px}h3{margin-bottom:8px}section{padding:55px 6vw;max-width:1180px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{background:#fff;border:1px solid #dbe5f0;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(15,111,181,.06)}pre{background:#0f172a;color:#a5f3fc;padding:14px;border-radius:12px;overflow:auto;margin:10px 0;font-size:13px}button,.btn{background:#0f6fb5;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}textarea{width:100%;min-height:90px;margin-top:12px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-family:monospace}.ans{display:none;background:#ecfdf5;border:1px solid #6ee7b7;padding:10px;border-radius:10px;margin-top:10px}.muted{color:#5b6b7f;font-size:14px}select,input{padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin:6px}.flash{min-height:150px;display:grid;place-items:center;text-align:center;font-size:20px;cursor:pointer}footer{text-align:center;padding:32px;background:#f4f7fb;color:#5b6b7f}
-</style></head><body><nav><b>AI Study Helper</b><span><a href="#s0">Swift</a><a href="#s1">C++</a><a href="#s2">Python</a><a href="#s3">Java</a><a href="#s4">DLD</a><a href="#s5">English</a><a href="#s6">Calculus</a><a href="#s7">OOP</a><a href="#planner">Planner</a><a href="#flash">Flashcards</a></span></nav>
-<header><h1>AI Study Helper</h1><p>Swift · C++ · Python · Java · DLD · OOP · English · Calculus</p><p class="muted">Har subject: pehle <b>Basics</b>, phir <b>Example</b> parho aur solve karo, phir <b>Task</b> khud likh kar practice karo.</p><br><a class="btn" href="#s0">Start Learning</a></header>
-<section id="s0"><h2>Swift</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>Variables, print, if-else, loops, functions</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>let marks = 80
-if marks &gt;= 50 { print(&quot;Pass&quot;) } else { print(&quot;Fail&quot;) }</pre><button onclick="document.getElementById('ans0').style.display='block'">Show Answer</button><p id="ans0" class="ans">Output? Pass</p></div><div class="card"><h3>3. Your Task</h3><p>Write Swift code: print numbers 1 to 5 with a loop.</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s1"><h2>C++</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>cout/cin, loops, arrays, functions</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>int a=5,b=3;
-cout &lt;&lt; a+b; // 8</pre><button onclick="document.getElementById('ans1').style.display='block'">Show Answer</button><p id="ans1" class="ans">Sum is 8</p></div><div class="card"><h3>3. Your Task</h3><p>Write C++ code: take two numbers, print bigger one.</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s2"><h2>Python</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>print, variables, lists, loops, functions</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>nums=[1,2,3,4]
-print(sum(nums)) # 10</pre><button onclick="document.getElementById('ans2').style.display='block'">Show Answer</button><p id="ans2" class="ans">Sum is 10</p></div><div class="card"><h3>3. Your Task</h3><p>Write Python: count even numbers in [2,5,8,9].</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s3"><h2>Java / OOP</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>Class, object, constructor, inheritance, encapsulation</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>class Student{ String name; }
-Student s=new Student();</pre><button onclick="document.getElementById('ans3').style.display='block'">Show Answer</button><p id="ans3" class="ans">s is an object of Student</p></div><div class="card"><h3>3. Your Task</h3><p>Make class Car with brand and method drive().</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s4"><h2>DLD</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>NOT AND OR NAND NOR XOR, half/full adder, comparator</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>AND: 1 AND 1 = 1
-OR: 0 OR 1 = 1
-NOT: NOT 1 = 0</pre><button onclick="document.getElementById('ans4').style.display='block'">Show Answer</button><p id="ans4" class="ans">AND output 1 only when all inputs 1</p></div><div class="card"><h3>3. Your Task</h3><p>Truth table banao: A XOR B for all inputs.</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s5"><h2>English</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>Vocabulary, sentence making, comprehension, writing</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>Present: I study daily.
-Past: I studied yesterday.</pre><button onclick="document.getElementById('ans5').style.display='block'">Show Answer</button><p id="ans5" class="ans">Daily = roz</p></div><div class="card"><h3>3. Your Task</h3><p>Write 5 sentences about your university.</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s6"><h2>Calculus</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>Limit, derivative, integration basics</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>d/dx (x^2) = 2x
-∫ x dx = x^2/2 + C</pre><button onclick="document.getElementById('ans6').style.display='block'">Show Answer</button><p id="ans6" class="ans">Derivative of x^2 is 2x</p></div><div class="card"><h3>3. Your Task</h3><p>Find derivative of 3x^2 + 5x.</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section><section id="s7"><h2>OOP Concepts</h2><div class="grid"><div class="card"><h3>1. Basics</h3><p>Encapsulation, inheritance, abstraction, polymorphism, overloading</p></div><div class="card"><h3>2. Example — read & solve</h3><pre>class Dog extends Animal { void sound(){...} }</pre><button onclick="document.getElementById('ans7').style.display='block'">Show Answer</button><p id="ans7" class="ans">Dog inherits from Animal</p></div><div class="card"><h3>3. Your Task</h3><p>Example do: method overloading with add().</p><textarea placeholder="Write your code / answer here..."></textarea><p class="muted">Practice: pehle khud likho, phir example se check karo.</p></div></div></section>
-<section id="planner"><h2>Study Planner</h2><div class="card"><label>Subject <select id="sub"><option>Swift</option><option>C++</option><option>Python</option><option>Java / OOP</option><option>DLD</option><option>English</option><option>Calculus</option></select></label><label>Hours <input id="hrs" type="number" value="2" min="1" max="8"></label><button onclick="plan()">Make Plan</button><div id="out"></div></div></section>
-<section id="flash"><h2>Flashcards</h2><div class="card flash" id="fc" onclick="flip()">Click to start</div><br><button onclick="next()">Next Card</button> <span id="cnt" class="muted"></span></section>
-<section><h2>Study Tips</h2><div class="grid"><div class="card">1 topic at a time, step by step.</div><div class="card">Code pehle parho, phir khud likho — copy nahi.</div><div class="card">Roz thodi practice, exam se pehle revision.</div></div></section>
-<footer>Made by Khalid Hussain, University of Larkano • <a href="https://khalidh25.github.io/khalid-portfolio/">Portfolio</a> • <a href="https://github.com/khalidh25">GitHub</a></footer>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Study Helper — Books | Khalid Hussain</title><style>
+*{margin:0;box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;background:#f6f8fc;color:#16233a;line-height:1.65}
+header{background:linear-gradient(135deg,#0b1f3a,#0f6fb5 55%,#14b8a6);color:#fff;padding:28px 5vw 70px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px} .top a{color:#fff;text-decoration:none;font-weight:700;margin-left:16px}
+.hero{text-align:center;padding:55px 0 10px} .hero h1{font-size:clamp(38px,7vw,68px)} .hero p{max-width:760px;margin:12px auto;color:#dbeafe}
+nav.books{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 4px 20px #0001;padding:12px 4vw;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav button,button{background:#0f6fb5;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer} nav button{background:#eef4fb;color:#0f4c81} nav button:hover{background:#0f6fb5;color:#fff}
+main{max-width:1200px;margin:auto;padding:45px 5vw} h2{font-size:36px;margin-bottom:10px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin:25px 0}
+.bookcard{background:#fff;border-radius:22px;padding:26px;border-top:8px solid var(--c);box-shadow:0 10px 30px #0f172a12} .icon{font-size:44px} .big{font-size:76px}
+.bookcard h3{font-size:24px;margin:8px 0} .bookcard button{background:var(--c);margin-top:14px} .muted{color:#64748b;font-size:14px}
+.book{display:none} .back{background:#e2e8f0;color:#16233a;margin-bottom:20px} .bookhero{display:flex;gap:25px;flex-wrap:wrap;background:#fff;border-radius:24px;padding:30px;border-left:10px solid var(--c);box-shadow:0 10px 30px #0f172a12}
+.tag{color:var(--c);font-weight:800;letter-spacing:2px;font-size:12px} pre{background:#0f172a;color:#a5f3fc;padding:16px;border-radius:14px;overflow:auto;margin:12px 0;font-size:13.5px;white-space:pre-wrap}
+.chapter{background:#fff;border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 8px 25px #0f172a0d} .chhead span{background:var(--c);color:#fff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800} .chhead h4{font-size:24px;margin:8px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px} h5{margin:14px 0 6px;color:#0f4c81} textarea{width:100%;min-height:120px;padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;font-family:monospace;margin:10px 0}
+.check{display:block;margin:7px 0} .ans{display:none;background:#ecfdf5;border:1px solid #6ee7b7;padding:12px;border-radius:12px;margin-top:10px} .small{padding:8px 14px;font-size:13px}
+.panel{background:#fff;border-radius:22px;padding:28px;margin:30px 0;box-shadow:0 10px 30px #0f172a10} select,input{padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:6px}
+.flash{min-height:170px;display:grid;place-items:center;text-align:center;font-size:22px;cursor:pointer;background:linear-gradient(135deg,#eff6ff,#ecfdf5);border-radius:18px;padding:25px}
+footer{text-align:center;padding:35px;color:#64748b} footer a{color:#0f6fb5;font-weight:700}
+</style></head><body>
+<header><div class="top"><b>📚 AI Study Helper</b><div><a href="https://khalidh25.github.io/khalid-portfolio/">Portfolio</a><a href="https://github.com/khalidh25">GitHub</a></div></div>
+<div class="hero"><h1>Har Subject ki Apni Book</h1><p>Khalid ke liye complete study library. Ek book kholo, chapter by chapter parho, example solve samjho, phir task khud likh kar practice karo. Clear hai kya parhna hai, kis ki practice karni hai.</p></div></header>
+<nav class="books"><button onclick="showHome()">🏠 All Books</button><button onclick="openBook('swift')">🍎 Swift</button><button onclick="openBook('cpp')">⚙️ C++</button><button onclick="openBook('python')">🐍 Python</button><button onclick="openBook('java')">☕ Java / OOP</button><button onclick="openBook('dld')">🔌 DLD</button><button onclick="openBook('english')">📚 English</button><button onclick="openBook('calculus')">∫ Calculus</button><button onclick="showHome();document.getElementById('planner').scrollIntoView()">🗓 Planner</button><button onclick="showHome();document.getElementById('flash').scrollIntoView()">🃏 Flashcards</button></nav>
+<main><div id="home"><h2>📚 Books Library</h2><p class="muted">7 complete books — har book me 4 chapters, har chapter me Basic + Example + Task + Practice checklist.</p><div class="grid"><article class="bookcard" style="--c:#f05138"><div class="icon">🍎</div><h3>Swift Book</h3><p>iOS app language. Apple apps banana seekho.</p><p class="muted"><b>Kya parhna hai:</b> Variables, conditions, loops, functions, classes</p><button onclick="openBook('swift')">Open Swift Book →</button></article><article class="bookcard" style="--c:#00599c"><div class="icon">⚙️</div><h3>C++ Book</h3><p>Fast language. Games, software, problem solving.</p><p class="muted"><b>Kya parhna hai:</b> Input/output, loops, arrays, functions, OOP</p><button onclick="openBook('cpp')">Open C++ Book →</button></article><article class="bookcard" style="--c:#3776ab"><div class="icon">🐍</div><h3>Python Book</h3><p>Easy language. AI, data, websites.</p><p class="muted"><b>Kya parhna hai:</b> Variables, lists, loops, functions, files</p><button onclick="openBook('python')">Open Python Book →</button></article><article class="bookcard" style="--c:#e76f00"><div class="icon">☕</div><h3>Java / OOP Book</h3><p>University OOP subject. Classes aur objects.</p><p class="muted"><b>Kya parhna hai:</b> Class, object, constructor, inheritance, polymorphism</p><button onclick="openBook('java')">Open Java / OOP Book →</button></article><article class="bookcard" style="--c:#7c3aed"><div class="icon">🔌</div><h3>DLD Book</h3><p>Digital Logic Design. Gates, adders, circuits.</p><p class="muted"><b>Kya parhna hai:</b> NOT AND OR, NAND NOR, XOR, half/full adder, comparator</p><button onclick="openBook('dld')">Open DLD Book →</button></article><article class="bookcard" style="--c:#059669"><div class="icon">📚</div><h3>English Book</h3><p>Reading, writing, vocabulary, exam answers.</p><p class="muted"><b>Kya parhna hai:</b> Paragraph, essay, summary, vocabulary, grammar</p><button onclick="openBook('english')">Open English Book →</button></article><article class="bookcard" style="--c:#dc2626"><div class="icon">∫</div><h3>Calculus Book</h3><p>Limits, derivatives, integration shortcuts.</p><p class="muted"><b>Kya parhna hai:</b> Limit, continuity, derivative rules, integration</p><button onclick="openBook('calculus')">Open Calculus Book →</button></article></div>
+<div class="panel" id="planner"><h2>🗓 Study Planner</h2><p>Subject aur hours choose karo, plan ban jayega.</p><select id="ps"><option>Swift</option><option>C++</option><option>Python</option><option>Java / OOP</option><option>DLD</option><option>English</option><option>Calculus</option></select><input id="ph" type="number" value="2" min="1" max="8"> hours <button onclick="plan()">Make Plan</button><div id="planout"></div></div>
+<div class="panel" id="flash"><h2>🃏 Flashcards</h2><p class="muted">Card par click karo answer ke liye.</p><div class="flash" id="fc" onclick="flip()"></div><p style="text-align:center;margin-top:14px"><button onclick="next()">Next Card →</button> <span id="cnt"></span></p></div>
+<div class="panel"><h2>✅ Kaise parhna hai?</h2><p><b>Step 1:</b> Ek book kholo. <b>Step 2:</b> Chapter ka Basic parho. <b>Step 3:</b> Example code parho, Show Answer se samjho. <b>Step 4:</b> Task khud likho bina dekhe. <b>Step 5:</b> Teeno tick lagao, phir next chapter.</p></div></div>
+<section class="book" id="book-swift" style="--c:#f05138"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">🍎</div><div><p class="tag">COMPLETE BOOK</p><h2>Swift</h2><p>iOS app language. Apple apps banana seekho.</p>
+ <p><b>Roadmap:</b> Variables, conditions, loops, functions, classes</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">var name = &quot;Khalid&quot;
+let age = 20
+print(&quot;Hi \(name), age \(age)&quot;)</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Basics: var, let, print</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>var change hota hai, let fixed rehta hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>var city=&quot;Larkano&quot;
+let country=&quot;Pakistan&quot;
+print(city,country)</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apna name aur university print karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Conditions & Loops</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>if se decision, for loop se repeat.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>for i in 1...5 { print(i) }</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>1 se 10 tak numbers print karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Functions</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Function ek kaam bar bar karta hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>func add(a:Int,b:Int)-&gt;Int{ return a+b }
+print(add(a:2,b:3))</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Multiply ka function banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Classes</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Class blueprint hai, object uski copy.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>class Student{ var name=&quot;&quot; }
+let s=Student(); s.name=&quot;Khalid&quot;</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Book class banao: title, pages.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-cpp" style="--c:#00599c"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">⚙️</div><div><p class="tag">COMPLETE BOOK</p><h2>C++</h2><p>Fast language. Games, software, problem solving.</p>
+ <p><b>Roadmap:</b> Input/output, loops, arrays, functions, OOP</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">#include &lt;iostream&gt;
+using namespace std;
+int main(){ cout&lt;&lt;&quot;Hello Khalid&quot;; }</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Basics: cout, cin</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>cout print, cin input leta hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>int age; cin&gt;&gt;age; cout&lt;&lt;age;</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Name aur age input le kar print karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Conditions & Loops</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>if/else decision, for/while repeat.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>for(int i=1;i&lt;=5;i++) cout&lt;&lt;i;</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Even numbers 2-20 print karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Arrays & Functions</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Array many values, function reusable code.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>int add(int a,int b){return a+b;}</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>5 numbers ka sum array se nikalo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>OOP in C++</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Class, object, constructor.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>class Student{public:string name;};</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Student class me marks add karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-python" style="--c:#3776ab"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">🐍</div><div><p class="tag">COMPLETE BOOK</p><h2>Python</h2><p>Easy language. AI, data, websites.</p>
+ <p><b>Roadmap:</b> Variables, lists, loops, functions, files</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">name=&#x27;Khalid&#x27;
+for i in range(3):
+    print(name,i)</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Basics: print, input</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>print output, input user se leta hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>name=input(&#x27;Name: &#x27;)
+print(&#x27;Hi&#x27;,name)</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apna city input le kar print karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Lists & Loops</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>List many items rakhti hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>subjects=[&#x27;OOP&#x27;,&#x27;DLD&#x27;]
+for s in subjects: print(s)</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apne 4 subjects list me print karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Functions</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>def se function banta hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>def add(a,b): return a+b
+print(add(2,3))</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Square function banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>AI ki taraf</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Python AI/data ke liye best hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>marks=[80,90,70]
+print(sum(marks)/len(marks))</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Marks ka average nikalo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-java" style="--c:#e76f00"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">☕</div><div><p class="tag">COMPLETE BOOK</p><h2>Java / OOP</h2><p>University OOP subject. Classes aur objects.</p>
+ <p><b>Roadmap:</b> Class, object, constructor, inheritance, polymorphism</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">class Student{ String name; void show(){System.out.println(name);} }</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Class & Object</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Class blueprint, object real copy.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Student s=new Student();</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Car class ka object banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Constructor & Overloading</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Constructor object banate waqt chalta hai. Overloading: same name, different parameters.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Student(String n){name=n;}</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>2 constructors banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Encapsulation & Inheritance</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Private data + getter/setter. Inheritance: child parent se leta hai.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>class Dog extends Animal{}</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Person -> Student inheritance banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Abstraction & Polymorphism</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Abstraction: sirf zaroori dikhao. Polymorphism: ek name, many forms.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>abstract class Shape{abstract void draw();}</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Shape ki 2 child classes banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-dld" style="--c:#7c3aed"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">🔌</div><div><p class="tag">COMPLETE BOOK</p><h2>DLD</h2><p>Digital Logic Design. Gates, adders, circuits.</p>
+ <p><b>Roadmap:</b> NOT AND OR, NAND NOR, XOR, half/full adder, comparator</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">AND: output 1 only when A=1 and B=1
+OR: output 1 when any input is 1</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>NOT, AND, OR Gates</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>NOT ulta, AND dono 1 to 1, OR koi 1 to 1.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>A=1,B=0 =&gt; AND=0, OR=1, NOT A=0</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Truth table AND/OR ki banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>NAND, NOR, XOR, XNOR</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>NAND/NOR universal gates. XOR opposite par 1, XNOR same par 1.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>A=1,B=0 =&gt; XOR=1, XNOR=0</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>XOR truth table banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Half & Full Adder</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Half: 2 bits, Sum=XOR Carry=AND. Full: A+B+Cin.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>1+1 =&gt; Sum 0, Carry 1</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Full adder table banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Comparator 74LS85</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Compare karta hai A>B, A=B, A<B. 4-bit IC.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>A=5,B=3 =&gt; A&gt;B =1</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>8-bit comparator 2 IC se samjhao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-english" style="--c:#059669"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">📚</div><div><p class="tag">COMPLETE BOOK</p><h2>English</h2><p>Reading, writing, vocabulary, exam answers.</p>
+ <p><b>Roadmap:</b> Paragraph, essay, summary, vocabulary, grammar</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">A good paragraph: topic sentence + 3 points + conclusion.</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Paragraph Writing</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Topic sentence, points, conclusion.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Education is important. It gives knowledge...</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Apni university par paragraph likho.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Summary / Comprehension</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Main points apne words me, short.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Read -&gt; underline points -&gt; write short</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>Ek paragraph ki 3 line summary likho.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Vocabulary</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Roz 5 words, sentence me use karo.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Opportunity = mauqa. This is a good opportunity.</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>5 new words sentence ke saath likho.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Essay / Report</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Intro, body points, conclusion.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>Intro: topic. Body: 3 points. End: conclusion.</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>AI in Education par essay outline banao.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section><section class="book" id="book-calculus" style="--c:#dc2626"><button class="back" onclick="showHome()">← All Books</button>
+ <div class="bookhero"><div class="icon big">∫</div><div><p class="tag">COMPLETE BOOK</p><h2>Calculus</h2><p>Limits, derivatives, integration shortcuts.</p>
+ <p><b>Roadmap:</b> Limit, continuity, derivative rules, integration</p><p class="muted">Har chapter me: 1) Basic parho → 2) Example solve samjho → 3) Task khud likho → 4) Tick karo jab bina dekhe aa jaye.</p></div></div>
+ <pre class="hero-code">d/dx (x^2) = 2x
+∫ x dx = x^2/2 + C</pre><article class="chapter"><div class="chhead"><span>Chapter 1</span><h4>Limit & Continuity</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Limit: x qareeb jaye to value kya?</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>lim x-&gt;2 (x+3)=5</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>lim x->3 (2x+1) solve karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 2</span><h4>Derivative Rules</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Power rule: d/dx x^n = n x^(n-1)</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>d/dx x^3 = 3x^2</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>d/dx (5x^2+2x) nikalo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 3</span><h4>Integration</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Derivative ka ulta. +C lazmi.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>∫3x^2 dx = x^3 + C</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>∫4x dx solve karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article><article class="chapter"><div class="chhead"><span>Chapter 4</span><h4>Shortcut Practice</h4></div>
+  <div class="cols"><div><h5>📖 1. Basic — pehle ye parho</h5><p>Pehle normal method, phir shortcut.</p>
+  <h5>💡 2. Example — code parho, solve samjho</h5><pre>d/dx sin x = cos x</pre>
+  <button class="small" onclick="this.nextElementSibling.style.display='block'">Show Answer / Explanation</button>
+  <div class="ans">Upar wala example line by line parho: pehle input/variable, phir kaam, phir output. Wahi pattern apne task me use karo.</div></div>
+  <div><h5>✍️ 3. Your Task — khud likho</h5><p><b>5 derivative sums shortcut se karo.</b></p>
+  <textarea placeholder="Yahan apna code / answer likho..."></textarea>
+  <label class="check"><input type="checkbox"> Maine ye chapter parha</label>
+  <label class="check"><input type="checkbox"> Maine task khud solve kiya</label>
+  <label class="check"><input type="checkbox"> Main bina dekhe dobara likh sakta hun</label></div></div></article></section></main>
+<footer>Made by <b>Khalid Hussain</b>, University of Larkano · <a href="https://khalidh25.github.io/khalid-portfolio/">Portfolio</a> · <a href="https://github.com/khalidh25">GitHub</a></footer>
 <script>
-function plan(){let s=document.getElementById('sub').value,h=+document.getElementById('hrs').value,o='<h3>'+s+' — '+h+' hour plan</h3>';for(let i=1;i<=h;i++)o+='<p>Hour '+i+': Basics parho (20 min) → Example solve karo (20 min) → Task khud likho (20 min)</p>';document.getElementById('out').innerHTML=o}
-const cards=[["Swift: let vs var?","let = constant, var = change ho sakta hai"],["C++: cout kya karta hai?","Screen par output print karta hai"],["Python: list kaise banti hai?","[1,2,3] square brackets se"],["Java: object kya hai?","Class se bana hua instance"],["OOP: encapsulation?","Data ko private rakhna, getter/setter se access"],["DLD: AND gate kab 1?","Jab sab inputs 1 hon"],["DLD: NAND universal kyun?","Is se sab gates ban sakte hain"],["Calculus: d/dx x^2?","2x"],["English: past of study?","Studied"],["Swift: print kaise?","print(\"Hello\")"],["Python: loop?","for i in range(5):"],["Java: inheritance keyword?","extends"]];let ci=0,show=false;const fc=document.getElementById('fc');
-function render(){fc.textContent=show?cards[ci][1]:cards[ci][0];document.getElementById('cnt').textContent=(ci+1)+' / '+cards.length}function flip(){show=!show;render()}function next(){ci=(ci+1)%cards.length;show=false;render()}render();
+function openBook(id){document.getElementById('home').style.display='none';document.querySelectorAll('.book').forEach(b=>b.style.display='none');document.getElementById('book-'+id).style.display='block';window.scrollTo(0,0)}
+function showHome(){document.querySelectorAll('.book').forEach(b=>b.style.display='none');document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function plan(){let s=document.getElementById('ps').value,h=+document.getElementById('ph').value,out='<h3>'+s+' — '+h+' hour plan</h3>';for(let i=1;i<=h;i++)out+='<p><b>Hour '+i+':</b> '+(i==1?'Basic parho + example samjho':i==h?'Task khud likho + revision':'Example solve + task practice')+'</p>';document.getElementById('planout').innerHTML=out}
+const cards=[["OOP me class kya hai?","Blueprint — object us se banta hai"],["AND gate output 1 kab?","Jab dono inputs 1 hon"],["Python list kya hai?","Many items ek variable me"],["d/dx x^2 = ?","2x"],["Swift me let vs var?","let fixed, var change hota hai"],["C++ cout kya karta hai?","Screen par print karta hai"],["XOR output 1 kab?","Jab inputs opposite hon"],["Encapsulation kya hai?","Data private + getter/setter"],["∫ x dx = ?","x^2/2 + C"],["Inheritance kya hai?","Child class parent se properties leti hai"],["Half adder Sum = ?","XOR gate"],["Paragraph ke 3 hisse?","Topic sentence, points, conclusion"]];
+let i=0,show=false;function draw(){document.getElementById('fc').textContent=show?cards[i][1]:cards[i][0];document.getElementById('cnt').textContent=(i+1)+' / '+cards.length}function flip(){show=!show;draw()}function next(){i=(i+1)%cards.length;show=false;draw()}draw();
 </script></body></html>
